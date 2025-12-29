@@ -1,0 +1,211 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ printf "%s-scripts" (include "common.names.fullname" .) }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels: {{- include "common.labels.standard" . | nindent 4 }}
+    {{- if .Values.commonLabels }}
+    {{- include "common.tplvalues.render" ( dict "value" .Values.commonLabels "context" $ ) | nindent 4 }}
+    {{- end }}
+  {{- if .Values.commonAnnotations }}
+  annotations: {{- include "common.tplvalues.render" ( dict "value" .Values.commonAnnotations "context" $ ) | nindent 4 }}
+  {{- end }}
+data:
+  {{- $fullname := include "common.names.fullname" . }}
+  {{- $releaseNamespace := .Release.Namespace }}
+  {{- $clusterDomain := .Values.clusterDomain }}
+  {{- $interBrokerPort := .Values.service.ports.internal }}
+  {{- $clientPort := .Values.service.ports.client }}
+  {{- $jksTruststoreSecret := .Values.auth.tls.jksTruststoreSecret -}}
+  {{- $jksTruststore := .Values.auth.tls.jksTruststore -}}
+  {{- $jksKeystoreSAN := .Values.auth.tls.jksKeystoreSAN -}}
+  {{- $tlsEnabled := include "fusion.tls.enabled" $ -}}
+  {{/* Add these new path variables */}}
+  {{- $kafkaHome := .Values.kafkaPaths.home | default "/opt/kafka" -}}
+  {{- $kafkaConfig := .Values.kafkaPaths.config | default "/etc/kafka/docker" -}}
+  {{- $kafkaData := .Values.persistence.mountPath | default "/var/lib/kafka/data" -}}
+  {{- $kafkaLogs := .Values.logPersistence.mountPath | default "/usr/logs" -}}
+  {{- $kafkaScripts := .Values.kafkaPaths.scripts | default "/etc/kafka/docker" -}}
+  {{- $kafkaRunCommand := .Values.kafkaRunCommand | default "/etc/kafka/docker/run" -}}
+  {{- if .Values.externalAccess.autoDiscovery.enabled }}
+  auto-discovery.sh: |-
+    #!/bin/bash
+
+    SVC_NAME="${MY_POD_NAME}-external"
+
+    {{- if eq .Values.externalAccess.service.type "LoadBalancer" }}
+    # Auxiliary functions
+    retry_while() {
+        local -r cmd="${1:?cmd is missing}"
+        local -r retries="${2:-12}"
+        local -r sleep_time="${3:-5}"
+        local return_value=1
+
+        read -r -a command <<< "$cmd"
+        for ((i = 1 ; i <= retries ; i+=1 )); do
+            "${command[@]}" && return_value=0 && break
+            sleep "$sleep_time"
+        done
+        return $return_value
+    }
+    k8s_svc_lb_ip() {
+        local namespace=${1:?namespace is missing}
+        local service=${2:?service is missing}
+        local service_ip=$(kubectl get svc "$service" -n "$namespace" -o jsonpath="{.status.loadBalancer.ingress[0].ip}")
+        local service_hostname=$(kubectl get svc "$service" -n "$namespace" -o jsonpath="{.status.loadBalancer.ingress[0].hostname}")
+
+        if [[ -n ${service_ip} ]]; then
+            echo "${service_ip}"
+        else
+            echo "${service_hostname}"
+        fi
+    }
+    k8s_svc_lb_ip_ready() {
+        local namespace=${1:?namespace is missing}
+        local service=${2:?service is missing}
+        [[ -n "$(k8s_svc_lb_ip "$namespace" "$service")" ]]
+    }
+    # Wait until LoadBalancer IP is ready
+    retry_while "k8s_svc_lb_ip_ready {{ $releaseNamespace }} $SVC_NAME" || exit 1
+    # Obtain LoadBalancer external IP
+    k8s_svc_lb_ip "{{ $releaseNamespace }}" "$SVC_NAME" | tee "$SHARED_FILE"
+    {{- else if eq .Values.externalAccess.service.type "NodePort" }}
+    k8s_svc_node_port() {
+        local namespace=${1:?namespace is missing}
+        local service=${2:?service is missing}
+        local index=${3:-0}
+        local node_port="$(kubectl get svc "$service" -n "$namespace" -o jsonpath="{.spec.ports[$index].nodePort}")"
+        echo "$node_port"
+    }
+    k8s_svc_node_port "{{ $releaseNamespace }}" "$SVC_NAME" | tee "$SHARED_FILE"
+    {{- end }}
+  {{- end }}
+  setup.sh: |-
+    #!/bin/bash
+    set -e
+    
+    echo "===> Starting Kafka in ZooKeeper mode..."
+    
+    # Clean up lost+found directory if it exists (created by filesystem)
+    if [ -d "{{ .Values.persistence.mountPath }}/lost+found" ]; then
+      echo "===> Removing lost+found directory from data path..."
+      rm -rf {{ .Values.persistence.mountPath }}/lost+found
+    fi
+    
+    # Set the LOG_DIR to a writable location
+    export LOG_DIR="/usr/logs"
+    export KAFKA_LOG4J_OPTS="-Dlog4j.configuration=file:/opt/bitnami/kafka/config/log4j.properties"
+    
+    # Override GC log location to writable directory
+    export KAFKA_GC_LOG_OPTS="-Xlog:gc*:file=/usr/logs/kafkaServer-gc.log:time,tags:filecount=10,filesize=100M"
+    
+    # Set broker ID based on pod ordinal
+    ID="${MY_POD_NAME#"{{ $fullname }}-"}"
+    if [[ -f "{{ .Values.persistence.mountPath }}/meta.properties" ]]; then
+        export KAFKA_BROKER_ID="$(grep "broker.id" {{ .Values.persistence.mountPath }}/meta.properties | awk -F '=' '{print $2}')"
+    else
+        export KAFKA_BROKER_ID="$((ID + {{ .Values.minBrokerId }}))"
+    fi
+    
+    echo "===> Broker ID: $KAFKA_BROKER_ID"
+    echo "===> ZooKeeper Connect: $KAFKA_CFG_ZOOKEEPER_CONNECT"
+    
+    {{- if .Values.externalAccess.enabled }}
+    # Configure external access
+    {{- if eq .Values.externalAccess.service.type "LoadBalancer" }}
+    {{- if .Values.externalAccess.autoDiscovery.enabled }}
+    export EXTERNAL_ACCESS_HOST="$(<${SHARED_FILE})"
+    {{- else }}
+    export EXTERNAL_ACCESS_HOST=$(echo '{{ .Values.externalAccess.service.loadBalancerNames | default .Values.externalAccess.service.loadBalancerIPs }}' | tr -d '[]' | cut -d ' ' -f "$(($ID + 1))")
+    {{- end }}
+    export EXTERNAL_ACCESS_PORT={{ .Values.externalAccess.service.ports.external }}
+    {{- else if eq .Values.externalAccess.service.type "NodePort" }}
+    # ... NodePort configuration ...
+    {{- end }}
+    
+    # Configure advertised listeners
+    {{- if .Values.advertisedListeners }}
+    export KAFKA_ADVERTISED_LISTENERS="{{ join "," .Values.advertisedListeners }}"
+    {{- else }}
+    export KAFKA_ADVERTISED_LISTENERS="INTERNAL://${MY_POD_NAME}.{{ $fullname }}-headless.{{ $releaseNamespace }}.svc.{{ $clusterDomain }}:{{ $interBrokerPort }},CLIENT://${MY_POD_NAME}.{{ $fullname }}-headless.{{ $releaseNamespace }}.svc.{{ $clusterDomain }}:{{ $clientPort }},EXTERNAL://${EXTERNAL_ACCESS_HOST}:${EXTERNAL_ACCESS_PORT}"
+    {{- end }}
+    {{- else }}
+    # No external access - internal listeners only
+    # Fix: Use correct ports for each listener
+    export KAFKA_ADVERTISED_LISTENERS="INTERNAL://${MY_POD_NAME}.{{ $fullname }}-headless.{{ $releaseNamespace }}.svc.{{ $clusterDomain }}:{{ $interBrokerPort }},CLIENT://${MY_POD_NAME}.{{ $fullname }}-headless.{{ $releaseNamespace }}.svc.{{ $clusterDomain }}:{{ $clientPort }}"
+    {{- end }}
+    
+    # Create properties file for ZooKeeper mode
+    cat > /tmp/server.properties <<EOF
+    # Kafka Server Properties - ZooKeeper Mode
+    broker.id=${KAFKA_BROKER_ID}
+    
+    # ZooKeeper connection
+    zookeeper.connect=${KAFKA_CFG_ZOOKEEPER_CONNECT}
+    zookeeper.connection.timeout.ms=${KAFKA_CFG_ZOOKEEPER_CONNECTION_TIMEOUT_MS:-6000}
+    
+    # Listeners
+    listeners=${KAFKA_CFG_LISTENERS:-INTERNAL://:9093,CLIENT://:9092}
+    advertised.listeners=${KAFKA_ADVERTISED_LISTENERS}
+    listener.security.protocol.map=${KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP:-INTERNAL:PLAINTEXT,CLIENT:PLAINTEXT}
+    inter.broker.listener.name=${KAFKA_INTER_BROKER_LISTENER_NAME:-INTERNAL}
+    
+    # Log configuration - use writable directory
+    log.dirs={{ .Values.persistence.mountPath }}
+    log.retention.hours=${KAFKA_CFG_LOG_RETENTION_HOURS:-168}
+    log.segment.bytes=${KAFKA_CFG_LOG_SEGMENT_BYTES:-1073741824}
+    log.retention.check.interval.ms=${KAFKA_CFG_LOG_RETENTION_CHECK_INTERVALS_MS:-300000}
+    
+    # Replication
+    default.replication.factor=${KAFKA_CFG_DEFAULT_REPLICATION_FACTOR:-1}
+    offsets.topic.replication.factor=${KAFKA_CFG_OFFSETS_TOPIC_REPLICATION_FACTOR:-1}
+    transaction.state.log.replication.factor=${KAFKA_CFG_TRANSACTION_STATE_LOG_REPLICATION_FACTOR:-1}
+    transaction.state.log.min.isr=${KAFKA_CFG_TRANSACTION_STATE_LOG_MIN_ISR:-1}
+    
+    # Other settings
+    num.network.threads=${KAFKA_CFG_NUM_NETWORK_THREADS:-3}
+    num.io.threads=${KAFKA_CFG_NUM_IO_THREADS:-8}
+    socket.send.buffer.bytes=${KAFKA_CFG_SOCKET_SEND_BUFFER_BYTES:-102400}
+    socket.receive.buffer.bytes=${KAFKA_CFG_SOCKET_RECEIVE_BUFFER_BYTES:-102400}
+    socket.request.max.bytes=${KAFKA_CFG_SOCKET_REQUEST_MAX_BYTES:-104857600}
+    
+    num.partitions=${KAFKA_CFG_NUM_PARTITIONS:-1}
+    num.recovery.threads.per.data.dir=${KAFKA_CFG_NUM_RECOVERY_THREADS_PER_DATA_DIR:-1}
+    
+    auto.create.topics.enable=${KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE:-false}
+    delete.topic.enable=${KAFKA_CFG_DELETE_TOPIC_ENABLE:-true}
+    
+    group.initial.rebalance.delay.ms=0
+    EOF
+    
+    echo "===> Starting Kafka Server in ZooKeeper mode..."
+    echo "===> Config file: /tmp/server.properties"
+    echo "===> Log directory: $LOG_DIR"
+    echo "===> Data directory: {{ .Values.persistence.mountPath }}"
+    
+    # Start Kafka directly with proper log configuration
+    exec {{ $kafkaHome }}/bin/kafka-server-start.sh /tmp/server.properties
+  run.sh: |-
+    #!/bin/bash
+    # Compatibility wrapper for scripts that expect run.sh
+    exec {{ $kafkaRunCommand }} "$@"
+  translate-config.sh: |-
+    #!/bin/bash
+    # Helper script to translate Bitnami environment variables to standard Kafka format
+    
+    # Export paths
+    export KAFKA_HOME={{ $kafkaHome }}
+    export KAFKA_CONF_DIR={{ $kafkaConfig }}
+    export KAFKA_DATA_DIR={{ $kafkaData }}
+    export KAFKA_LOG_DIR={{ $kafkaLogs }}
+    
+    # Map all KAFKA_CFG_* variables to KAFKA_* variables
+    for var in $(env | grep ^KAFKA_CFG_ | cut -d= -f1); do
+        # Get the value of the current KAFKA_CFG_* variable
+        value="${!var}"
+        # Create new variable name by removing CFG_
+        new_var="${var/KAFKA_CFG_/KAFKA_}"
+        # Export the new variable
+        export "$new_var"="$value"
+        echo "Mapped $var to $new_var"
+    done

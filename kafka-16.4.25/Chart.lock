@@ -1,0 +1,6 @@
+dependencies:
+- name: fusion-common-utils
+  repository: https://charts.lucidworks.com/
+  version: 1.6.34
+digest: sha256:653a058f33f55963e72c4e2f125eb5a9d58bcf02188fac21c940c59dbc71e475
+generated: "2025-07-17T09:12:01.150351-05:00"
