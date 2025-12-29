@@ -1,0 +1,1898 @@
+Started by user luis.munoz
+Rebuilds build #9891
+Obtained integration-tests/jenkins/one_off_test.groovy from git git@github.com:lucidworks/fusion-packaging
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on i-06985f328ef44e70b in /home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: git
+using credential 1d4dd6a4-2e4f-4bb3-91ad-bac4054d9d45
+Cloning the remote Git repository
+Cloning repository git@github.com:lucidworks/fusion-packaging
+ > git init /home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test # timeout=10
+Fetching upstream changes from git@github.com:lucidworks/fusion-packaging
+ > git --version # timeout=10
+ > git --version # 'git version 2.34.1'
+using GIT_SSH to set credentials ssh access for lucid-ci user at github.com. Fingerprint 93:d9:f0:bd:4f:01:37:70:81:a8:29:db:9f:1b:b5:02
+ > git fetch --tags --force --progress -- git@github.com:lucidworks/fusion-packaging +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 5a4f60c200520e857503425e7a3e4800942b1fe9 (refs/remotes/origin/main)
+Commit message: "bypass cache issue"
+ > git config remote.origin.url git@github.com:lucidworks/fusion-packaging # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 5a4f60c200520e857503425e7a3e4800942b1fe9 # timeout=10
+ > git rev-list --no-walk 5a4f60c200520e857503425e7a3e4800942b1fe9 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Git Checkout)
+[Pipeline] buildDescription
+09:58:41  New run description is 'new3rdparty1.lucidworkstest.com'
+[Pipeline] slackSend
+09:58:41  Slack Send Pipeline step running, values are - baseUrl: <empty>, teamDomain: lucidworks, channel: #fusion-tests, color: #2881c9, botUser: false, tokenCredentialId: new-secret-slack-token, notifyCommitters: false, iconEmoji: <empty>, username: <empty>, timestamp: <empty>
+[Pipeline] checkout
+09:58:41  The recommended git tool is: git
+09:58:41  using credential 1d4dd6a4-2e4f-4bb3-91ad-bac4054d9d45
+09:58:41  Fetching changes from the remote Git repository
+09:58:41   > git rev-parse --resolve-git-dir /home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test/.git # timeout=10
+09:58:41   > git config remote.origin.url git@github.com:lucidworks/fusion-packaging # timeout=10
+09:58:41  Fetching upstream changes from git@github.com:lucidworks/fusion-packaging
+09:58:41   > git --version # timeout=10
+09:58:41   > git --version # 'git version 2.34.1'
+09:58:41  using GIT_SSH to set credentials ssh access for lucid-ci user at github.com. Fingerprint 93:d9:f0:bd:4f:01:37:70:81:a8:29:db:9f:1b:b5:02
+09:58:41   > git fetch --tags --force --progress -- git@github.com:lucidworks/fusion-packaging +refs/heads/*:refs/remotes/origin/* # timeout=10
+09:58:42  Checking out Revision 5a4f60c200520e857503425e7a3e4800942b1fe9 (refs/remotes/origin/main)
+09:58:43  Commit message: "bypass cache issue"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Run Tests)
+[Pipeline] checkout
+09:58:43  The recommended git tool is: git
+09:58:43  using credential 1d4dd6a4-2e4f-4bb3-91ad-bac4054d9d45
+09:58:43  Cloning the remote Git repository
+09:58:42   > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+09:58:42   > git config core.sparsecheckout # timeout=10
+09:58:42   > git checkout -f 5a4f60c200520e857503425e7a3e4800942b1fe9 # timeout=10
+09:58:43  Cloning repository git@github.com:lucidworks/fusion5-pytests.git
+09:58:43   > git init /home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test/tests # timeout=10
+09:58:43  Fetching upstream changes from git@github.com:lucidworks/fusion5-pytests.git
+09:58:43   > git --version # timeout=10
+09:58:43   > git --version # 'git version 2.34.1'
+09:58:43  using GIT_SSH to set credentials ssh access for lucid-ci user at github.com. Fingerprint 93:d9:f0:bd:4f:01:37:70:81:a8:29:db:9f:1b:b5:02
+09:58:43   > git fetch --tags --force --progress -- git@github.com:lucidworks/fusion5-pytests.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+09:58:51  Avoid second fetch
+09:58:51  JENKINS-19022: warning: possible memory leak due to Git plugin usage; see: https://plugins.jenkins.io/git/#remove-git-plugin-buildsbybranch-builddata-script
+09:58:51  Checking out Revision 008b1383ae0d60c6066013165df691c844990d5c (refs/remotes/origin/releases/5.9.x)
+09:58:51   > git config remote.origin.url git@github.com:lucidworks/fusion5-pytests.git # timeout=10
+09:58:51   > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+09:58:51   > git rev-parse refs/remotes/origin/releases/5.9.x^{commit} # timeout=10
+09:58:51   > git config core.sparsecheckout # timeout=10
+09:58:51   > git checkout -f 008b1383ae0d60c6066013165df691c844990d5c # timeout=10
+09:58:52  Commit message: "LWAI-933 - pytests for LWAI Prediction use cases on the query side (#946)"
+09:58:52   > git rev-list --no-walk 008b1383ae0d60c6066013165df691c844990d5c # timeout=10
+[Pipeline] script
+[Pipeline] {
+[Pipeline] withCredentials
+09:58:52  Masking supported pattern matches of $GCLOUD_FILE or $PYTEST_KEYRING_PASSWORD_FILE or $ARTIFACTORY_USER or $ARTIFACTORY_PASSWORD
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withDockerRegistry
+09:58:53  $ docker login -u **** -p ******** https://cloud-infrastructure.ci-artifactory.lucidworks.com
+09:58:53  WARNING! Using --password via the CLI is insecure. Use --password-stdin.
+09:58:53  WARNING! Your password will be stored unencrypted in /home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test@tmp/df834144-3ed7-41c6-a1da-60e4f298b263/config.json.
+09:58:53  Configure a credential helper to remove this warning. See
+09:58:53  https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+09:58:53  
+09:58:53  Login Succeeded
+[Pipeline] {
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
+09:58:53  + docker inspect -f . manifest-manager:v4.1.0-iantest4
+09:58:53  
+09:58:53  Error: No such object: manifest-manager:v4.1.0-iantest4
+[Pipeline] sh
+09:58:53  + docker inspect -f . cloud-infrastructure.ci-artifactory.lucidworks.com/manifest-manager:v4.1.0-iantest4
+09:58:53  .
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] withDockerContainer
+09:58:53  i-06985f328ef44e70b does not seem to be running inside a container
+09:58:53  $ docker run -t -d -u 7000:7000 --entrypoint  -w "/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test" -v "/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test:/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test:rw,z" -v "/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test@tmp:/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test@tmp:rw,z" -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** cloud-infrastructure.ci-artifactory.lucidworks.com/manifest-manager:v4.1.0-iantest4 cat
+09:58:54  $ docker top 894cabea4b11b9d447720624e135dd74520106e3f873be2226f229d7915c7b32 -eo pid,comm
+[Pipeline] {
+[Pipeline] sh
+09:58:54  Warning: A secret was passed to "sh" using Groovy String interpolation, which is insecure.
+09:58:54  		 Affected argument(s) used the following variable(s): [GCLOUD_FILE]
+09:58:54  		 See https://jenkins.io/redirect/groovy-string-interpolation for details.
+09:58:54  + ./integration-tests/scripts/get_jdbc_ip.sh **** new3rdparty1.lucidworkstest.com
+09:58:54  + GCLOUD_FILE=****
+09:58:54  + FUSION_PROXY_ENDPOINT=new3rdparty1.lucidworkstest.com
+09:58:54  + gcloud auth activate-service-account --key-file ****
+09:58:55  Activated service account credentials for: [****@solr-dev.iam.gserviceaccount.com]
+09:58:55  + gcloud container clusters get-credentials fusion5-feature-cluster --region us-west1 --project solr-dev
+09:58:55  Fetching cluster endpoint and auth data.
+09:58:55  kubeconfig entry generated for fusion5-feature-cluster.
+09:58:55  ++ kubectl get ingress --all-namespaces
+09:58:55  ++ grep new3rdparty1.lucidworkstest.com
+09:58:55  ++ awk '{print $1}'
+09:58:57  + NAMESPACE=new3rdparty1
+09:58:57  + '[' '' -eq new3rdparty1 ']'
+09:58:57  ./integration-tests/scripts/get_jdbc_ip.sh: line 14: [: : integer expression expected
+09:58:57  + kubectl describe svc new3rdparty1-pytest-resources-mysql --namespace new3rdparty1
+09:58:57  Error from server (NotFound): services "new3rdparty1-pytest-resources-mysql" not found
+09:58:57  + echo ''
+09:58:57  + exit
+[Pipeline] }
+09:58:57  $ docker stop --time=1 894cabea4b11b9d447720624e135dd74520106e3f873be2226f229d7915c7b32
+09:58:59  $ docker rm -f 894cabea4b11b9d447720624e135dd74520106e3f873be2226f229d7915c7b32
+[Pipeline] // withDockerContainer
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
+09:58:59  + docker inspect -f . pytest_runner:v0.0.4
+09:58:59  
+09:58:59  Error: No such object: pytest_runner:v0.0.4
+[Pipeline] sh
+09:58:59  + docker inspect -f . cloud-infrastructure.ci-artifactory.lucidworks.com/pytest_runner:v0.0.4
+09:58:59  
+09:58:59  Error: No such object: cloud-infrastructure.ci-artifactory.lucidworks.com/pytest_runner:v0.0.4
+[Pipeline] isUnix
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
+09:59:00  + docker pull cloud-infrastructure.ci-artifactory.lucidworks.com/pytest_runner:v0.0.4
+09:59:00  v0.0.4: Pulling from pytest_runner
+09:59:00  7e2b2a5af8f6: Pulling fs layer
+09:59:00  09b6f03ffac4: Pulling fs layer
+09:59:00  dc3f0c679f0f: Pulling fs layer
+09:59:00  fd4b47407fc3: Pulling fs layer
+09:59:00  b32f6bf7d96d: Pulling fs layer
+09:59:00  6f4489a7e4cf: Pulling fs layer
+09:59:00  af4b99ad9ef0: Pulling fs layer
+09:59:00  39db0bc48c26: Pulling fs layer
+09:59:00  acb4a89489fc: Pulling fs layer
+09:59:00  0c6e50e3d199: Pulling fs layer
+09:59:00  fd4b47407fc3: Waiting
+09:59:00  08da5b2d084c: Pulling fs layer
+09:59:00  132be6fa0f43: Pulling fs layer
+09:59:00  b32f6bf7d96d: Waiting
+09:59:00  6f4489a7e4cf: Waiting
+09:59:00  0c6e50e3d199: Waiting
+09:59:00  08da5b2d084c: Waiting
+09:59:00  af4b99ad9ef0: Waiting
+09:59:00  132be6fa0f43: Waiting
+09:59:00  acb4a89489fc: Waiting
+09:59:00  39db0bc48c26: Waiting
+09:59:00  09b6f03ffac4: Verifying Checksum
+09:59:00  09b6f03ffac4: Download complete
+09:59:00  dc3f0c679f0f: Verifying Checksum
+09:59:00  dc3f0c679f0f: Download complete
+09:59:02  7e2b2a5af8f6: Verifying Checksum
+09:59:02  7e2b2a5af8f6: Download complete
+09:59:02  6f4489a7e4cf: Verifying Checksum
+09:59:02  6f4489a7e4cf: Download complete
+09:59:02  fd4b47407fc3: Verifying Checksum
+09:59:02  fd4b47407fc3: Download complete
+09:59:02  39db0bc48c26: Download complete
+09:59:02  acb4a89489fc: Verifying Checksum
+09:59:02  acb4a89489fc: Download complete
+09:59:02  0c6e50e3d199: Verifying Checksum
+09:59:02  0c6e50e3d199: Download complete
+09:59:02  08da5b2d084c: Verifying Checksum
+09:59:02  08da5b2d084c: Download complete
+09:59:02  af4b99ad9ef0: Verifying Checksum
+09:59:02  af4b99ad9ef0: Download complete
+09:59:03  7e2b2a5af8f6: Pull complete
+09:59:03  09b6f03ffac4: Pull complete
+09:59:03  dc3f0c679f0f: Pull complete
+09:59:05  fd4b47407fc3: Pull complete
+09:59:07  b32f6bf7d96d: Verifying Checksum
+09:59:07  b32f6bf7d96d: Download complete
+09:59:12  b32f6bf7d96d: Pull complete
+09:59:13  6f4489a7e4cf: Pull complete
+09:59:14  af4b99ad9ef0: Pull complete
+09:59:15  39db0bc48c26: Pull complete
+09:59:15  acb4a89489fc: Pull complete
+09:59:15  0c6e50e3d199: Pull complete
+09:59:15  08da5b2d084c: Pull complete
+09:59:17  132be6fa0f43: Verifying Checksum
+09:59:17  132be6fa0f43: Download complete
+09:59:25  132be6fa0f43: Pull complete
+09:59:25  Digest: sha256:c3ea29d508f4bb836357a5692f5b2f06ef0bc194da4490d51bc45c4c16ee3e17
+09:59:25  Status: Downloaded newer image for cloud-infrastructure.ci-artifactory.lucidworks.com/pytest_runner:v0.0.4
+09:59:25  cloud-infrastructure.ci-artifactory.lucidworks.com/pytest_runner:v0.0.4
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] withDockerContainer
+09:59:25  i-06985f328ef44e70b does not seem to be running inside a container
+09:59:25  $ docker run -t -d -u 7000:7000 --entrypoint  -w "/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test" -v "/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test:/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test:rw,z" -v "/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test@tmp:/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test@tmp:rw,z" -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** -e ******** cloud-infrastructure.ci-artifactory.lucidworks.com/pytest_runner:v0.0.4 cat
+09:59:38  $ docker top f1fcbd7bee7f439f05fe2b5151141b46987fb60251deeb1e88c9844015c62cde -eo pid,comm
+[Pipeline] {
+[Pipeline] sh
+09:59:39  + export PYTEST_CHECKOUT_DIR=tests
+09:59:39  + export PYTEST_TAGS=fusion5
+09:59:39  + export PYTEST_PATH=src/tests/connectors/parsers/test_indexing_with_async_parser.py
+09:59:39  + export PYTEST_EXECUTOR_NUMBER=4
+09:59:39  + [ false = true ]
+09:59:39  + export GCP_ACCESS_TOKEN=
+09:59:39  + /run.sh /home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test https://new3rdparty1.lucidworkstest.com 
+09:59:39  allexport      	off
+09:59:39  braceexpand    	on
+09:59:39  emacs          	off
+09:59:39  errexit        	on
+09:59:39  errtrace       	off
+09:59:39  functrace      	off
+09:59:39  hashall        	on
+09:59:39  histexpand     	off
+09:59:39  history        	off
+09:59:39  ignoreeof      	off
+09:59:39  interactive-comments	on
+09:59:39  keyword        	off
+09:59:39  monitor        	off
+09:59:39  noclobber      	off
+09:59:39  noexec         	off
+09:59:39  noglob         	off
+09:59:39  nolog          	off
+09:59:39  notify         	off
+09:59:39  nounset        	on
+09:59:39  onecmd         	off
+09:59:39  physical       	off
+09:59:39  pipefail       	off
+09:59:39  posix          	off
+09:59:39  privileged     	off
+09:59:39  verbose        	off
+09:59:39  vi             	off
+09:59:39  xtrace         	on
+09:59:39  + WORKSPACE='/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test'
+09:59:39  + FUSION_ADDRESS=https://new3rdparty1.lucidworkstest.com
+09:59:39  + export FUSION_ADDRESS=https://new3rdparty1.lucidworkstest.com
+09:59:39  + FUSION_ADDRESS=https://new3rdparty1.lucidworkstest.com
+09:59:39  + export MYSQL_JDBC_HOST=
+09:59:39  + MYSQL_JDBC_HOST=
+09:59:39  + cd '/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test'
+09:59:39  ++ pwd
+09:59:39  + WORKSPACE='/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test'
+09:59:39  + PYTEST_CHECKOUT_DIR=tests
+09:59:39  + '[' -z '' ']'
+09:59:39  + RESULTS_DIR=tests/pytest/results/
+09:59:39  + '[' -z **** ']'
+09:59:39  ++ cat ****
+09:59:39  + export PYTEST_KEYRING_PASSWORD=newton-toady-gloom
+09:59:39  + PYTEST_KEYRING_PASSWORD=newton-toady-gloom
+09:59:39  + RESULTS_PATH='/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test/tests/pytest/results/'
+09:59:39  + '[' -d '/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test/tests/pytest/results/' ']'
+09:59:39  + mkdir -p '/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test/tests/pytest/results/'
+09:59:39  + COUNTER=0
+09:59:39  + curl --fail https://new3rdparty1.lucidworkstest.com/api
+09:59:39    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+09:59:39                                   Dload  Upload   Total   Spent    Left  Speed
+09:59:39  
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0{"enabledRealms":[{"name":"webapps-jwt-realm","realmType":"jwt"},{"name":"apikey","realmType":"apikey"},{"name":"native","realmType":"native","default":true}],"version":"5.12.0","status":{"minio-console":{"ping":true,"displayName":"minio-console","time":0},"minio-svc":{"ping":true,"displayName":"minio-svc","time":0},"connectors":{"ping":true,"displayName":"Connectors REST API","apiDocs":"/connectors/v3/api-docs","description":"Routes REST API requests to connectors-classic and connectors-backend (v5-9-x-a07bc29-1765823782760)","time":198},"connectors-classic":{"ping":true,"displayName":"Connectors Classic","description":"Backend service for supporting classic connector plugins (v5-9-x-bf9acec-1765909134835)","time":197},"admin":{"ping":true,"displayName":"Admin API","apiDocs":"/api/swagger","description":"Exposes endpoints for admin tasks, such as creating applications (v5-9-x-c20a772-1765825307945)","time":9},"apps-manager":{"ping":true,"displayName":"Apps Manager API","apiDocs":"/apps-manager/v3/api-docs","description":"Exposes endpoints for apps tasks (v5-9-x-97c2f65-1766095807752)","time":0},"minio":{"ping":true,"displayName":"minio","time":0},"job-launcher":{"ping":true,"displayName":"Spark Job Launcher","apiDocs":"/job-launcher/v3/api-docs","description":"Launches Spark jobs (v5-9-x-56bd5e2-1764005170688)","time":39},"new3rdparty1-argo-server":{"ping":true,"displayName":"new3rdparty1-argo-server","time":0},"templating":{"ping":true,"displayName":"Templating","apiDocs":"/templating/v2/api-docs","description":"Retrieves and renders Predictive Merchandiser templates (v5-9-x-f1bc4a6-1762971056671)","time":5},"job-config":{"ping":true,"displayName":"Job config","apiDocs":"/job-config/v3/api-docs","description":"Stores information about jobs and their history (v5-9-x-528b8dd-1763492026024)","time":9},"seldon-webhook-service":{"ping":true,"displayName":"Seldon Core WebHook","description":"Maintains Seldon Core deployments for ML model serving","time":0},"kuberay-operator":{"ping":true,"displayName":"kuberay-operator","time":0},"solr":{"ping":true,"displayName":"Solr","description":"Apache Solr search engine (vPR-302-987b254-1766087416507)","time":4},"new3rdparty1-ml-model-service-mysql":{"ping":true,"displayName":"Milvus MySQL","description":"Handles metadata for Milvus service","time":0},"lwai-gateway":{"ping":true,"displayName":"lwai-gateway","description":"v5-9-x-2f57914-1762970991667","time":0},"ml-model-service":{"ping":true,"displayName":"ML Model Service","apiDocs":"/ml-model-service/v2/api-docs","description":"Performs admin tasks for managing machine learning models (v5-9-x-3f23f7e-1763504527472)","time":151},"indexing":{"ping":true,"displayName":"Index Pipelines","apiDocs":"/indexing/v2/api-docs","description":"Processes indexing requests (v5-9-x-94e7c12-1766440424634)","time":6},"rules-ui":{"ping":true,"displayName":"Rules UI","description":"Serves static Web assets for the Rules UI (v5-9-x-23d6b24-1763504424026)","time":0},"insights":{"ping":true,"displayName":"App Insights","description":"Serves the App Insights UI (v818f56c9c03617fbb5cf5a1166d5606a6a613ac1-1759196588033)","time":0},"query":{"ping":true,"displayName":"Query Pipelines","apiDocs":"/query/v2/api-docs","description":"Processes query requests (v5-9-x-471b4d4-1766440414623)","time":8},"admin-ui":{"ping":true,"displayName":"Admin UI","description":"Serves static Web assets for the Admin UI (v5-9-x-067a897-1765335681223)","time":0},"auth-ui":{"ping":true,"displayName":"Login UI","description":"Serves static Web assets for the login form (v5-9-x-a1a97b2-1761773511846)","time":0},"proxy":{"ping":true,"displayName":"API Gateway","apiDocs":"/v3/api-docs","description":"Performs authentication, authorization, and traffic routing (v5-9-x-e1c9093-1766428110284)","time":0},"job-rest-server":{"ping":true,"displayName":"Spark Job API","apiDocs":"/job-rest-server/v3/api-docs","description":"Performs admin tasks for creating and running Spark jobs (v5-9-x-56bd5e2-1764005170688)","time":82},"new3rdparty1-kafka":{"ping":true,"displayName":"Kafka","description":"Ap
+100  5245  100  5245    0     0  42298      0 --:--:-- --:--:-- --:--:-- 42298
+09:59:39  ache Kafka: event streaming platform (v3.1.0)","time":1},"new3rdparty1-ml-model-service-ambassador":{"ping":true,"displayName":"Seldon Core Proxy","description":"Load balancing and proxy for Seldon Core deployments (v5.3.0)","time":0},"webapps":{"ping":false,"displayName":"Webapps","description":"Serves App studio based Web apps","time":1},"pm-ui":{"ping":true,"displayName":"Predictive Merchandiser UI","description":"Serves static Web assets for the Predictive Merchandiser app (v5-9-x-8a63801-1761773601858)","time":0},"apolloZk":{"ping":true,"displayName":"Zookeeper","description":"Stores centralized configuration and performs distributed coordination tasks","time":0},"async-parsing":{"ping":true,"displayName":"Asynchronous document parsing","apiDocs":"/async-parsing/v3/api-docs","description":"Parsing service based on Tika server (v5-9-x-7985746-1765829873466)","time":0},"connectors-backend":{"ping":true,"displayName":"Connectors Backend (v2)","description":"Backend Service for managing SDK-based connector plugins (v5-9-x-5f2cbed-1766094359539)","time":0}},"initMeta":{"initializedAt":"2025-12-29T14:49:53.829Z","version":"5.12.0"}}+ curl -vvv -X POST -d '{"password":"password123"}' -H Content-Type:Application/JSON https://new3rdparty1.lucidworkstest.com/api
+09:59:39  Note: Unnecessary use of -X or --request, POST is already inferred.
+09:59:39  * Expire in 0 ms for 6 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+09:59:39                                   Dload  Upload   Total   Spent    Left  Speed
+09:59:39  
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 1 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 2 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  * Expire in 0 ms for 1 (transfer 0x561eb27ab110)
+09:59:39  *   Trying 34.168.209.161...
+09:59:39  * TCP_NODELAY set
+09:59:39  * Expire in 200 ms for 4 (transfer 0x561eb27ab110)
+09:59:39  * Connected to new3rdparty1.lucidworkstest.com (34.168.209.161) port 443 (#0)
+09:59:39  * ALPN, offering h2
+09:59:39  * ALPN, offering http/1.1
+09:59:39  * successfully set certificate verify locations:
+09:59:39  *   CAfile: none
+09:59:39    CApath: /etc/ssl/certs
+09:59:39  } [5 bytes data]
+09:59:39  * TLSv1.3 (OUT), TLS handshake, Client hello (1):
+09:59:39  } [512 bytes data]
+09:59:39  * TLSv1.3 (IN), TLS handshake, Server hello (2):
+09:59:39  { [122 bytes data]
+09:59:39  * TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+09:59:39  { [19 bytes data]
+09:59:39  * TLSv1.3 (IN), TLS handshake, Certificate (11):
+09:59:39  { [2072 bytes data]
+09:59:39  * TLSv1.3 (IN), TLS handshake, CERT verify (15):
+09:59:39  { [79 bytes data]
+09:59:39  * TLSv1.3 (IN), TLS handshake, Finished (20):
+09:59:39  { [52 bytes data]
+09:59:39  * TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+09:59:39  } [1 bytes data]
+09:59:39  * TLSv1.3 (OUT), TLS handshake, Finished (20):
+09:59:39  } [52 bytes data]
+09:59:39  * SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384
+09:59:39  * ALPN, server accepted to use h2
+09:59:39  * Server certificate:
+09:59:39  *  subject: CN=lucidworkstest.com
+09:59:39  *  start date: Nov 24 03:02:42 2025 GMT
+09:59:39  *  expire date: Feb 22 03:02:41 2026 GMT
+09:59:39  *  subjectAltName: host "new3rdparty1.lucidworkstest.com" matched cert's "*.lucidworkstest.com"
+09:59:39  *  issuer: C=US; O=Let's Encrypt; CN=E8
+09:59:39  *  SSL certificate verify ok.
+09:59:39  * Using HTTP2, server supports multi-use
+09:59:39  * Connection state changed (HTTP/2 confirmed)
+09:59:39  * Copying HTTP/2 data in stream buffer to connection buffer after upgrade: len=0
+09:59:39  } [5 bytes data]
+09:59:39  * Using Stream ID: 1 (easy handle 0x561eb27ab110)
+09:59:39  } [5 bytes data]
+09:59:39  > POST /api HTTP/2
+09:59:39  > Host: new3rdparty1.lucidworkstest.com
+09:59:39  > User-Agent: curl/7.64.0
+09:59:39  > Accept: */*
+09:59:39  > Content-Type:Application/JSON
+09:59:39  > Content-Length: 26
+09:59:39  > 
+09:59:39  } [5 bytes data]
+09:59:39  * We are completely uploaded and fine
+09:59:39  { [5 bytes data]
+09:59:39  * TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+09:59:39  { [57 bytes data]
+09:59:39  * TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+09:59:39  { [57 bytes data]
+09:59:39  * old SSL session ID is stale, removing
+09:59:39  { [5 bytes data]
+09:59:39  * Connection state changed (MAX_CONCURRENT_STREAMS == 128)!
+09:59:39  } [5 bytes data]
+09:59:39  < HTTP/2 201 
+09:59:39  < date: Mon, 29 Dec 2025 14:59:39 GMT
+09:59:39  < content-length: 0
+09:59:39  < cache-control: no-cache, no-store, max-age=0, must-revalidate
+09:59:39  < pragma: no-cache
+09:59:39  < expires: 0
+09:59:39  < x-content-type-options: nosniff
+09:59:39  < strict-transport-security: max-age=31536000; includeSubDomains
+09:59:39  < x-frame-options: SAMEORIGIN
+09:59:39  < referrer-policy: no-referrer
+09:59:39  < 
+09:59:39  { [0 bytes data]
+09:59:39  
+100    26    0     0  100    26      0    165 --:--:-- --:--:-- --:--:--   165
+09:59:39  * Connection #0 to host new3rdparty1.lucidworkstest.com left intact
+09:59:39  + COUNTER=0
+09:59:39  + curl -u admin:password123 --fail https://new3rdparty1.lucidworkstest.com/api
+09:59:39    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+09:59:39                                   Dload  Upload   Total   Spent    Left  Speed
+09:59:39  
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0{"enabledRealms":[{"name":"webapps-jwt-realm","realmType":"jwt"},{"name":"apikey","realmType":"apikey"},{"name":"native","realmType":"native","default":true}],"version":"5.12.0","status":{"minio-console":{"ping":true,"displayName":"minio-console","time":0},"minio-svc":{"ping":true,"displayName":"minio-svc","time":0},"connectors":{"ping":true,"displayName":"Connectors REST API","apiDocs":"/connectors/v3/api-docs","description":"Routes REST API requests to connectors-classic and connectors-backend (v5-9-x-a07bc29-1765823782760)","time":198},"connectors-classic":{"ping":true,"displayName":"Connectors Classic","description":"Backend service for supporting classic connector plugins (v5-9-x-bf9acec-1765909134835)","time":197},"admin":{"ping":true,"displayName":"Admin API","apiDocs":"/api/swagger","description":"Exposes endpoints for admin tasks, such as creating applications (v5-9-x-c20a772-1765825307945)","time":9},"apps-manager":{"ping":true,"displayName":"Apps Manager API","apiDocs":"/apps-manager/v3/api-docs","description":"Exposes endpoints for apps tasks (v5-9-x-97c2f65-1766095807752)","time":0},"minio":{"ping":true,"displayName":"minio","time":0},"job-launcher":{"ping":true,"displayName":"Spark Job Launcher","apiDocs":"/job-launcher/v3/api-docs","description":"Launches Spark jobs (v5-9-x-56bd5e2-1764005170688)","time":39},"new3rdparty1-argo-server":{"ping":true,"displayName":"new3rdparty1-argo-server","time":0},"templating":{"ping":true,"displayName":"Templating","apiDocs":"/templating/v2/api-docs","description":"Retrieves and renders Predictive Merchandiser templates (v5-9-x-f1bc4a6-1762971056671)","time":5},"job-config":{"ping":true,"displayName":"Job config","apiDocs":"/job-config/v3/api-docs","description":"Stores information about jobs and their history (v5-9-x-528b8dd-1763492026024)","time":9},"seldon-webhook-service":{"ping":true,"displayName":"Seldon Core WebHook","description":"Maintains Seldon Core deployments for ML model serving","time":0},"kuberay-operator":{"ping":true,"displayName":"kuberay-operator","time":0},"solr":{"ping":true,"displayName":"Solr","description":"Apache Solr search engine (vPR-302-987b254-1766087416507)","time":4},"new3rdparty1-ml-model-service-mysql":{"ping":true,"displayName":"Milvus MySQL","description":"Handles metadata for Milvus service","time":0},"lwai-gateway":{"ping":true,"displayName":"lwai-gateway","description":"v5-9-x-2f57914-1762970991667","time":0},"ml-model-service":{"ping":true,"displayName":"ML Model Service","apiDocs":"/ml-model-service/v2/api-docs","description":"Performs admin tasks for managing machine learning models (v5-9-x-3f23f7e-1763504527472)","time":151},"indexing":{"ping":true,"displayName":"Index Pipelines","apiDocs":"/indexing/v2/api-docs","description":"Processes indexing requests (v5-9-x-94e7c12-1766440424634)","time":6},"rules-ui":{"ping":true,"displayName":"Rules UI","description":"Serves static Web assets for the Rules UI (v5-9-x-23d6b24-1763504424026)","time":0},"insights":{"ping":true,"displayName":"App Insights","description":"Serves the App Insights UI (v818f56c9c03617fbb5cf5a1166d5606a6a613ac1-1759196588033)","time":0},"query":{"ping":true,"displayName":"Query Pipelines","apiDocs":"/query/v2/api-docs","description":"Processes query requests (v5-9-x-471b4d4-1766440414623)","time":8},"admin-ui":{"ping":true,"displayName":"Admin UI","description":"Serves static Web assets for the Admin UI (v5-9-x-067a897-1765335681223)","time":0},"auth-ui":{"ping":true,"displayName":"Login UI","description":"Serves static Web assets for the login form (v5-9-x-a1a97b2-1761773511846)","time":0},"proxy":{"ping":true,"displayName":"API Gateway","apiDocs":"/v3/api-docs","description":"Performs authentication, authorization, and traffic routing (v5-9-x-e1c9093-1766428110284)","time":0},"job-rest-server":{"ping":true,"displayName":"Spark Job API","apiDocs":"/job-rest-server/v3/api-docs","description":"Performs admin tasks for creating and running Spark jobs (v5-9-x-56bd5e2-1764005170688)","time":82},"new3rdparty1-kafka":{"ping":true,"displayName":"Kafka","description":"Ap
+100  5291  100  5291    0     0  30234      0 --:--:-- --:--:-- --:--:-- 30234
+09:59:39  ache Kafka: event streaming platform (v3.1.0)","time":1},"new3rdparty1-ml-model-service-ambassador":{"ping":true,"displayName":"Seldon Core Proxy","description":"Load balancing and proxy for Seldon Core deployments (v5.3.0)","time":0},"webapps":{"ping":false,"displayName":"Webapps","description":"Serves App studio based Web apps","time":1},"pm-ui":{"ping":true,"displayName":"Predictive Merchandiser UI","description":"Serves static Web assets for the Predictive Merchandiser app (v5-9-x-8a63801-1761773601858)","time":0},"apolloZk":{"ping":true,"displayName":"Zookeeper","description":"Stores centralized configuration and performs distributed coordination tasks","time":0},"async-parsing":{"ping":true,"displayName":"Asynchronous document parsing","apiDocs":"/async-parsing/v3/api-docs","description":"Parsing service based on Tika server (v5-9-x-7985746-1765829873466)","time":0},"connectors-backend":{"ping":true,"displayName":"Connectors Backend (v2)","description":"Backend Service for managing SDK-based connector plugins (v5-9-x-5f2cbed-1766094359539)","time":0}},"initMeta":{"nativeRealmInstalled":"2025-12-29T14:59:39Z","initializedAt":"2025-12-29T14:49:53.829Z","version":"5.12.0"}}+ cd tests/pytest/
+09:59:39  + export PYTEST_ENV=integration
+09:59:39  + PYTEST_ENV=integration
+09:59:39  + find . -iname '*.pyc' -exec rm -r '{}' ';'
+09:59:39  + find . -iname __pycache__ -exec rm -r '{}' ';'
+09:59:39  + cat configs/local.cfg
+09:59:39  PYTEST_SHOW_LOGGERS         = false
+09:59:39  
+09:59:39  
+09:59:39  # clusters
+09:59:39  PYTEST_FUSION_API           =  "http://localhost:6764/api"
+09:59:39  PYTEST_FUSION_PROXY         =  "http://localhost:6764/api"
+09:59:39  PYTEST_FUSION_CONNECTORS    =  "http://localhost:6764/api/connectors"
+09:59:39  PYTEST_ZK_CONNECT           =  "localhost:9983"
+09:59:39  
+09:59:39  
+09:59:39  # SHAREPOINT 2016
+09:59:39  PYTEST_SHAREPOINT_2016_HOST = "52.10.157.104"
+09:59:39  
+09:59:39  
+09:59:39  # SHAREPOINT 2013
+09:59:39  PYTEST_SHAREPOINT_2013_HOST = "pytest-sp-2013.lucidworkstest.com"
+09:59:39  
+09:59:39  
+09:59:39  # SMB
+09:59:39  PYTEST_WINDOWS_SHARE_HOST = "pytest-sp-2013.lucidworkstest.com"
+09:59:39  
+09:59:39  
+09:59:39  # CONFLUENCE
+09:59:39  PYTEST_CONFLUENCE_HOST = "confluence-test.lucidworkstest.com"
+09:59:39  
+09:59:39  
+09:59:39  # KERBEROS
+09:59:39  PYTEST_WEB_KERBEROS_HOST = "EC2AMAZ-6DT30M9"
+09:59:39  PYTEST_SHAREPOINT_KERBEROS_HOST = "N4VM204"
+09:59:39  
+09:59:39  
+09:59:39  PYTEST_CONN_DIR             = "$FUSION_HOME/Connectors/build/bootstrap-plugins"
+09:59:39  + grep -v PYTEST_CONN_DIR configs/local.cfg
+09:59:39  ++ echo https://new3rdparty1.lucidworkstest.com
+09:59:39  ++ sed 's/\./\\./g'
+09:59:39  + escaped='https://new3rdparty1\.lucidworkstest\.com'
+09:59:39  + sed -i 's|http://localhost:6764|https://new3rdparty1\.lucidworkstest\.com|g' configs/integration.cfg
+09:59:39  + sed -i 's|http://localhost:6764|https://new3rdparty1\.lucidworkstest\.com|g' configs/integration.cfg
+09:59:39  + cat configs/integration.cfg
+09:59:39  PYTEST_SHOW_LOGGERS         = false
+09:59:39  
+09:59:39  
+09:59:39  # clusters
+09:59:39  PYTEST_FUSION_API           =  "https://new3rdparty1.lucidworkstest.com/api"
+09:59:39  PYTEST_FUSION_PROXY         =  "https://new3rdparty1.lucidworkstest.com/api"
+09:59:39  PYTEST_FUSION_CONNECTORS    =  "https://new3rdparty1.lucidworkstest.com/api/connectors"
+09:59:39  PYTEST_ZK_CONNECT           =  "localhost:9983"
+09:59:39  
+09:59:39  
+09:59:39  # SHAREPOINT 2016
+09:59:39  PYTEST_SHAREPOINT_2016_HOST = "52.10.157.104"
+09:59:39  
+09:59:39  
+09:59:39  # SHAREPOINT 2013
+09:59:39  PYTEST_SHAREPOINT_2013_HOST = "pytest-sp-2013.lucidworkstest.com"
+09:59:39  
+09:59:39  
+09:59:39  # SMB
+09:59:39  PYTEST_WINDOWS_SHARE_HOST = "pytest-sp-2013.lucidworkstest.com"
+09:59:39  
+09:59:39  
+09:59:39  # CONFLUENCE
+09:59:39  PYTEST_CONFLUENCE_HOST = "confluence-test.lucidworkstest.com"
+09:59:39  
+09:59:39  
+09:59:39  # KERBEROS
+09:59:39  PYTEST_WEB_KERBEROS_HOST = "EC2AMAZ-6DT30M9"
+09:59:39  PYTEST_SHAREPOINT_KERBEROS_HOST = "N4VM204"
+09:59:39  
+09:59:39  
+09:59:39  + PYTEST_EXECUTOR_NUMBER=4
+09:59:39  + XDIST_OPTIONS=
+09:59:39  + '[' 4 -gt 1 ']'
+09:59:39  + XDIST_OPTIONS='-n 4 --dist=loadfile'
+09:59:39  + export PYTEST_TIMEOUT=1200
+09:59:39  + PYTEST_TIMEOUT=1200
+09:59:39  + PYTEST_TAGS=fusion5
+09:59:39  + PYTEST_PATH=src/tests/connectors/parsers/test_indexing_with_async_parser.py
+09:59:39  + set -x
+09:59:39  + py.test -rxslvvvv '--html=/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test/tests/pytest/results//report.html' '--ignore=venv*' --color=yes -n 4 --dist=loadfile -m fusion5 src/tests/connectors/parsers/test_indexing_with_async_parser.py '--junit-xml=/home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test/tests/pytest/results//results.xml' --dc
+09:59:41  gw0 I / gw1 I / gw2 I / gw3 I
+09:59:41  [1m============================= test session starts ==============================[0m
+09:59:41  platform linux2 -- Python 2.7.18, pytest-3.6.4, py-1.5.4, pluggy-0.7.1
+09:59:41  benchmark: 3.0.0 (defaults: timer=time.time disable_gc=False min_rounds=5 min_time=5.00us max_time=1.00s calibration_precision=10 warmup=False warmup_iterations=100000)
+09:59:41  rootdir: /home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test/tests/pytest, inifile: pytest.ini
+09:59:41  plugins: xdist-1.21.0, timeout-1.0.0, rerunfailures-5.0, metadata-1.11.0, instafail-0.3.0, html-1.20.0, forked-1.2.0, catchlog-1.2.2, benchmark-3.0.0
+09:59:42  gw0 [11] / gw1 [11] / gw2 [11] / gw3 [11]
+09:59:42  
+09:59:42  scheduling tests via LoadFileScheduling
+09:59:42  
+10:09:17  src/tests/connectors/parsers/test_indexing_with_async_parser.py .........RRRRRF
+10:09:17  
+10:09:17   TestIndexingWithAsyncParsing.test_retrieve_content_with_javascript_stage_and_then_send_to_parse[nashorn] 
+10:09:17  [gw0] linux2 -- Python 2.7.18 /usr/local/bin/python
+10:09:17  
+10:09:17  self = <test_indexing_with_async_parser.TestIndexingWithAsyncParsing object at 0x7f6a8ab87890>
+10:09:17  collection_id = 'shared_e7936b5b-52ca', engine = 'nashorn'
+10:09:17  
+10:09:17  [1m    @pytest.mark.parametrize([0m
+10:09:17  [1m        argnames="engine",[0m
+10:09:17  [1m        argvalues=["nashorn", "graalvm"],[0m
+10:09:17  [1m        ids=["nashorn", "graalVM"])[0m
+10:09:17  [1m    def test_retrieve_content_with_javascript_stage_and_then_send_to_parse(self, collection_id, engine):[0m
+10:09:17  [1m        pipeline_2_def = {[0m
+10:09:17  [1m            "stages": [SOLR_DYNAMIC_FIELD_MAPPING_STAGE, SOLR_PARTIAL_UPDATE_STAGE][0m
+10:09:17  [1m        }[0m
+10:09:17  [1m        with IndexPipelineFixture(self.fusion_proxy_url, self.admin_session, pipeline_2_def) as pipeline_2:[0m
+10:09:17  [1m            parser_def = {[0m
+10:09:17  [1m                "parserStages": [{"type": "fallback"}][0m
+10:09:17  [1m            }[0m
+10:09:17  [1m            with ParserFixture(self.fusion_proxy_url, self.admin_session, parser_def) as parser:[0m
+10:09:17  [1m                with IndexProfileFixture(self.fusion_proxy_url, self.admin_session, str(uuid.uuid4()),[0m
+10:09:17  [1m                                         pipeline_2.id,[0m
+10:09:17  [1m                                         collection_id,[0m
+10:09:17  [1m                                         parser.id) as profile:[0m
+10:09:17  [1m                    script = """[0m
+10:09:17  [1m                        function (doc) {{[0m
+10:09:17  [1m                              logger.info("\\n\\n\\n doc: " + doc)[0m
+10:09:17  [1m                              var docId = doc.getId()[0m
+10:09:17  [1m                              var contentURL = doc.getFirstFieldValue("url")[0m
+10:09:17  [1m                              var contentType = "plain/text"[0m
+10:09:17  [1m    [0m
+10:09:17  [1m                              var URL = Java.type("java.net.URL")[0m
+10:09:17  [1m                              var requestURL = new URL(contentURL)[0m
+10:09:17  [1m                              var InputStream = Java.type("java.io.InputStream")[0m
+10:09:17  [1m                              var is = requestURL.openStream()[0m
+10:09:17  [1m    [0m
+10:09:17  [1m                              var HashMap = Java.type("java.util.HashMap")[0m
+10:09:17  [1m                              var headers = new HashMap()[0m
+10:09:17  [1m                              headers.put("fusion-pc-fieldA", "valueA")[0m
+10:09:17  [1m                              headers.put("resource-name", docId)[0m
+10:09:17  [1m                              headers.put("Content-Type", contentType)[0m
+10:09:17  [1m    [0m
+10:09:17  [1m                              try {{[0m
+10:09:17  [1m                                res = asyncParserClient.parse("{0}", is, headers);[0m
+10:09:17  [1m                                logger.info("response: " + res.getStatusCode().value())[0m
+10:09:17  [1m                              }} finally {{[0m
+10:09:17  [1m                                is.close()[0m
+10:09:17  [1m                              }}[0m
+10:09:17  [1m                              return doc;[0m
+10:09:17  [1m                        }}"""[0m
+10:09:17  [1m    [0m
+10:09:17  [1m                    pipeline_1_def = {[0m
+10:09:17  [1m                        "stages": [[0m
+10:09:17  [1m                            {[0m
+10:09:17  [1m                                "type": "javascript-index",[0m
+10:09:17  [1m                                "scriptEngine": engine,[0m
+10:09:17  [1m                                "script": script.format(profile.id)[0m
+10:09:17  [1m                            }[0m
+10:09:17  [1m                        ][0m
+10:09:17  [1m                    }[0m
+10:09:17  [1m                    with IndexPipelineFixture(self.fusion_proxy_url, self.admin_session, pipeline_1_def) as pipeline_1:[0m
+10:09:17  [1m                        doc_id = "the-document-id"[0m
+10:09:17  [1m                        doc_data = {[0m
+10:09:17  [1m                            "id": doc_id,[0m
+10:09:17  [1m                            "fields": [[0m
+10:09:17  [1m                                {[0m
+10:09:17  [1m                                    "name": "url",[0m
+10:09:17  [1m                                    "value": "https://doc.lucidworks.com/"[0m
+10:09:17  [1m                                }[0m
+10:09:17  [1m                            ][0m
+10:09:17  [1m                        }[0m
+10:09:17  [1m                        url = "{0}/index-pipelines/{1}/collections/{2}/index".format([0m
+10:09:17  [1m                            self.fusion_proxy_url,[0m
+10:09:17  [1m                            pipeline_1.id,[0m
+10:09:17  [1m                            collection_id)[0m
+10:09:17  [1m                        headers = {[0m
+10:09:17  [1m                            "Content-Type": "application/vnd.lucidworks-document"[0m
+10:09:17  [1m                        }[0m
+10:09:17  [1m                        self.index_data(url, json.dumps(doc_data), headers)[0m
+10:09:17  [1m    [0m
+10:09:17  [1m>                       doc = self.get_document(collection_id, doc_id)[0m
+10:09:17  
+10:09:17  [1m[31msrc/tests/connectors/parsers/test_indexing_with_async_parser.py[0m:639: 
+10:09:17  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+10:09:17  [1m[31msrc/tests/connectors/parsers/test_indexing_with_async_parser.py[0m:186: in get_document
+10:09:17  [1m    query="{}:\"{}\"".format(field, resource_name))[0m
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:09:17  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:09:17  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:09:17  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:09:17  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:09:17  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:09:17  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:09:17  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:09:17  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:09:17  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:09:17  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+10:09:17  
+10:09:17  fusion_proxy_url = 'https://new3rdparty1.lucidworkstest.com/api'
+10:09:17  admin_session = <requests.sessions.Session object at 0x7f6a8ac47750>
+10:09:17  collection_id = 'shared_e7936b5b-52ca', num_docs = 1
+10:09:17  query = 'id:"the-document-id"', relate = <built-in function eq>, num_loops = 0
+10:09:17  
+10:09:17  [1m    def check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query="*:*", relate=operator.eq, num_loops=10):[0m
+10:09:17  [1m        try:[0m
+10:09:17  [1m            check_num_docs_in_collection(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate)[0m
+10:09:17  [1m        except AssertionError as e:[0m
+10:09:17  [1m            if num_loops > 0:[0m
+10:09:17  [1m                logging.info("Error: {}. Sleeping for 5 seconds before validating document count in {} using query: {}.".format(e.message, collection_id, query))[0m
+10:09:17  [1m                time.sleep(5)[0m
+10:09:17  [1m                # Flush system buffers[0m
+10:09:17  [1m                admin_session.put("{}/system/buffers".format(fusion_proxy_url))[0m
+10:09:17  [1m                hard_commit_solr(fusion_proxy_url, admin_session, collection_id)[0m
+10:09:17  [1m                check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:09:17  [1m            else:[0m
+10:09:17  [1m                resp = search(fusion_proxy_url, admin_session, collection_id, query, 100)[0m
+10:09:17  [1m                logging.info("Documents dump: %s", resp)[0m
+10:09:17  [1m>               raise e[0m
+10:09:17  [1m[31mE               AssertionError: 0 <> 1[0m
+10:09:17  
+10:09:17  [1m[31msrc/utils/solr_utils.py[0m:101: AssertionError
+10:09:17  ---------------------------- Captured stdout setup -----------------------------
+10:09:17  None
+10:09:17  ---------------------------- Captured stderr setup -----------------------------
+10:09:17  2025-12-29 15:02:38,742 INFO Create parameters: app name: None, create app: True 
+10:09:17  2025-12-29 15:02:38,766 INFO Creating new application shared_cd951c27-a97a with rules objects enabled. Be patient as this can be slow!
+10:09:17  2025-12-29 15:02:43,168 INFO Created Collection shared_cd951c27-a97a
+10:09:17  ------------------------------ Captured log setup ------------------------------
+10:09:17  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:09:17  fusion_collections.py       66 INFO     Creating new application shared_cd951c27-a97a with rules objects enabled. Be patient as this can be slow!
+10:09:17  fusion_collections.py       86 INFO     Created Collection shared_cd951c27-a97a
+10:09:17  ----------------------------- Captured stderr call -----------------------------
+10:09:17  2025-12-29 15:02:43,306 INFO Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "f0f86e82-a645-4643-99dd-533ed2d4fa6e", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "44fee11c-3957-4b85-9092-39530c33cf8c", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  2025-12-29 15:02:44,495 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  2025-12-29 15:02:49,678 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  2025-12-29 15:02:54,843 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  2025-12-29 15:02:59,998 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  2025-12-29 15:03:05,157 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  2025-12-29 15:03:10,341 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  2025-12-29 15:03:15,443 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  2025-12-29 15:03:20,548 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  2025-12-29 15:03:25,701 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  2025-12-29 15:03:30,822 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  2025-12-29 15:03:35,984 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  ------------------------------ Captured log call -------------------------------
+10:09:17  parsers.py                  78 INFO     Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "f0f86e82-a645-4643-99dd-533ed2d4fa6e", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "44fee11c-3957-4b85-9092-39530c33cf8c", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cd951c27-a97a using query: id:"the-document-id".
+10:09:17  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  --------------------------- Captured stderr teardown ---------------------------
+10:09:17  2025-12-29 15:03:41,401 INFO Deleted Collection shared_cd951c27-a97a
+10:09:17  ---------------------------- Captured log teardown -----------------------------
+10:09:17  fusion_collections.py      177 INFO     Deleted Collection shared_cd951c27-a97a
+10:09:17  ---------------------------- Captured stdout setup -----------------------------
+10:09:17  None
+10:09:17  ---------------------------- Captured stderr setup -----------------------------
+10:09:17  2025-12-29 15:03:46,410 INFO Create parameters: app name: None, create app: True 
+10:09:17  2025-12-29 15:03:46,437 INFO Creating new application shared_d59c6528-7914 with rules objects enabled. Be patient as this can be slow!
+10:09:17  2025-12-29 15:03:50,777 INFO Created Collection shared_d59c6528-7914
+10:09:17  ------------------------------ Captured log setup ------------------------------
+10:09:17  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:09:17  fusion_collections.py       66 INFO     Creating new application shared_d59c6528-7914 with rules objects enabled. Be patient as this can be slow!
+10:09:17  fusion_collections.py       86 INFO     Created Collection shared_d59c6528-7914
+10:09:17  ----------------------------- Captured stderr call -----------------------------
+10:09:17  2025-12-29 15:03:50,916 INFO Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "9ec4cf2c-fc99-4a60-9c58-c82e6b114079", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "76d1cac0-2b06-4811-a294-7e036ed0df23", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  2025-12-29 15:03:51,747 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:03:56,850 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:04:01,959 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:04:07,067 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:04:12,172 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:04:17,292 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:04:22,396 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:04:27,498 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:04:32,599 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:04:37,715 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:04:42,843 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  ------------------------------ Captured log call -------------------------------
+10:09:17  parsers.py                  78 INFO     Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "9ec4cf2c-fc99-4a60-9c58-c82e6b114079", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "76d1cac0-2b06-4811-a294-7e036ed0df23", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_d59c6528-7914 using query: id:"the-document-id".
+10:09:17  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  --------------------------- Captured stderr teardown ---------------------------
+10:09:17  2025-12-29 15:04:47,771 INFO Deleted Collection shared_d59c6528-7914
+10:09:17  ---------------------------- Captured log teardown -----------------------------
+10:09:17  fusion_collections.py      177 INFO     Deleted Collection shared_d59c6528-7914
+10:09:17  ---------------------------- Captured stdout setup -----------------------------
+10:09:17  None
+10:09:17  ---------------------------- Captured stderr setup -----------------------------
+10:09:17  2025-12-29 15:04:52,779 INFO Create parameters: app name: None, create app: True 
+10:09:17  2025-12-29 15:04:52,805 INFO Creating new application shared_881e7fd5-88f2 with rules objects enabled. Be patient as this can be slow!
+10:09:17  2025-12-29 15:04:57,192 INFO Created Collection shared_881e7fd5-88f2
+10:09:17  ------------------------------ Captured log setup ------------------------------
+10:09:17  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:09:17  fusion_collections.py       66 INFO     Creating new application shared_881e7fd5-88f2 with rules objects enabled. Be patient as this can be slow!
+10:09:17  fusion_collections.py       86 INFO     Created Collection shared_881e7fd5-88f2
+10:09:17  ----------------------------- Captured stderr call -----------------------------
+10:09:17  2025-12-29 15:04:57,324 INFO Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "cc305dfe-6136-4c23-af61-fff6d15f2cdf", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "4f74d38e-2b03-46b5-b08b-9eb42d5cc445", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  2025-12-29 15:04:57,848 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:05:02,951 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:05:08,051 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:05:13,155 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:05:18,262 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:05:23,367 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:05:28,471 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:05:33,574 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:05:38,673 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:05:43,781 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:05:48,915 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  ------------------------------ Captured log call -------------------------------
+10:09:17  parsers.py                  78 INFO     Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "cc305dfe-6136-4c23-af61-fff6d15f2cdf", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "4f74d38e-2b03-46b5-b08b-9eb42d5cc445", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_881e7fd5-88f2 using query: id:"the-document-id".
+10:09:17  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  --------------------------- Captured stderr teardown ---------------------------
+10:09:17  2025-12-29 15:05:53,841 INFO Deleted Collection shared_881e7fd5-88f2
+10:09:17  ---------------------------- Captured log teardown -----------------------------
+10:09:17  fusion_collections.py      177 INFO     Deleted Collection shared_881e7fd5-88f2
+10:09:17  ---------------------------- Captured stdout setup -----------------------------
+10:09:17  None
+10:09:17  ---------------------------- Captured stderr setup -----------------------------
+10:09:17  2025-12-29 15:05:58,851 INFO Create parameters: app name: None, create app: True 
+10:09:17  2025-12-29 15:05:58,875 INFO Creating new application shared_58e31baf-7190 with rules objects enabled. Be patient as this can be slow!
+10:09:17  2025-12-29 15:06:03,302 INFO Created Collection shared_58e31baf-7190
+10:09:17  ------------------------------ Captured log setup ------------------------------
+10:09:17  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:09:17  fusion_collections.py       66 INFO     Creating new application shared_58e31baf-7190 with rules objects enabled. Be patient as this can be slow!
+10:09:17  fusion_collections.py       86 INFO     Created Collection shared_58e31baf-7190
+10:09:17  ----------------------------- Captured stderr call -----------------------------
+10:09:17  2025-12-29 15:06:03,488 INFO Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "cc4261c8-3f01-4691-bf66-10218f3a6e83", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "bc18f47e-a24f-4137-b240-f002f1a0cd52", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  2025-12-29 15:06:04,086 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:06:09,199 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:06:14,300 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:06:19,474 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:06:24,577 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:06:29,690 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:06:34,793 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:06:39,988 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:06:45,091 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:06:50,191 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  2025-12-29 15:06:55,329 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  ------------------------------ Captured log call -------------------------------
+10:09:17  parsers.py                  78 INFO     Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "cc4261c8-3f01-4691-bf66-10218f3a6e83", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "bc18f47e-a24f-4137-b240-f002f1a0cd52", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_58e31baf-7190 using query: id:"the-document-id".
+10:09:17  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  --------------------------- Captured stderr teardown ---------------------------
+10:09:17  2025-12-29 15:07:00,237 INFO Deleted Collection shared_58e31baf-7190
+10:09:17  ---------------------------- Captured log teardown -----------------------------
+10:09:17  fusion_collections.py      177 INFO     Deleted Collection shared_58e31baf-7190
+10:09:17  ---------------------------- Captured stdout setup -----------------------------
+10:09:17  None
+10:09:17  ---------------------------- Captured stderr setup -----------------------------
+10:09:17  2025-12-29 15:07:05,246 INFO Create parameters: app name: None, create app: True 
+10:09:17  2025-12-29 15:07:05,270 INFO Creating new application shared_36a7ce0b-40bf with rules objects enabled. Be patient as this can be slow!
+10:09:17  2025-12-29 15:07:09,467 INFO Created Collection shared_36a7ce0b-40bf
+10:09:17  ------------------------------ Captured log setup ------------------------------
+10:09:17  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:09:17  fusion_collections.py       66 INFO     Creating new application shared_36a7ce0b-40bf with rules objects enabled. Be patient as this can be slow!
+10:09:17  fusion_collections.py       86 INFO     Created Collection shared_36a7ce0b-40bf
+10:09:17  ----------------------------- Captured stderr call -----------------------------
+10:09:17  2025-12-29 15:07:09,608 INFO Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "3c9b2f36-16f8-41c5-8d3b-4f94ca99e310", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "9b271725-e504-48cc-be78-3b77757d86c6", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  2025-12-29 15:07:10,198 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  2025-12-29 15:07:15,300 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  2025-12-29 15:07:20,457 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  2025-12-29 15:07:25,564 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  2025-12-29 15:07:30,667 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  2025-12-29 15:07:35,775 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  2025-12-29 15:07:40,881 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  2025-12-29 15:07:45,986 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  2025-12-29 15:07:51,085 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  2025-12-29 15:07:56,188 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  2025-12-29 15:08:01,313 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  ------------------------------ Captured log call -------------------------------
+10:09:17  parsers.py                  78 INFO     Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "3c9b2f36-16f8-41c5-8d3b-4f94ca99e310", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "9b271725-e504-48cc-be78-3b77757d86c6", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_36a7ce0b-40bf using query: id:"the-document-id".
+10:09:17  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  --------------------------- Captured stderr teardown ---------------------------
+10:09:17  2025-12-29 15:08:06,269 INFO Deleted Collection shared_36a7ce0b-40bf
+10:09:17  ---------------------------- Captured log teardown -----------------------------
+10:09:17  fusion_collections.py      177 INFO     Deleted Collection shared_36a7ce0b-40bf
+10:09:17  ---------------------------- Captured stdout setup -----------------------------
+10:09:17  None
+10:09:17  ---------------------------- Captured stderr setup -----------------------------
+10:09:17  2025-12-29 15:08:11,278 INFO Create parameters: app name: None, create app: True 
+10:09:17  2025-12-29 15:08:11,303 INFO Creating new application shared_e7936b5b-52ca with rules objects enabled. Be patient as this can be slow!
+10:09:17  2025-12-29 15:08:15,728 INFO Created Collection shared_e7936b5b-52ca
+10:09:17  ------------------------------ Captured log setup ------------------------------
+10:09:17  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:09:17  fusion_collections.py       66 INFO     Creating new application shared_e7936b5b-52ca with rules objects enabled. Be patient as this can be slow!
+10:09:17  fusion_collections.py       86 INFO     Created Collection shared_e7936b5b-52ca
+10:09:17  ----------------------------- Captured stderr call -----------------------------
+10:09:17  2025-12-29 15:08:15,970 INFO Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "781693ee-5c9e-4d55-994b-4b3d4a5c8625", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "2be8444c-5d53-4e27-984c-8589ba73916d", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  2025-12-29 15:08:16,544 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  2025-12-29 15:08:21,650 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  2025-12-29 15:08:26,757 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  2025-12-29 15:08:31,859 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  2025-12-29 15:08:36,984 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  2025-12-29 15:08:42,085 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  2025-12-29 15:08:47,187 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  2025-12-29 15:08:52,290 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  2025-12-29 15:08:57,389 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  2025-12-29 15:09:02,491 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  2025-12-29 15:09:07,619 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  ------------------------------ Captured log call -------------------------------
+10:09:17  parsers.py                  78 INFO     Parser Configuration [{
+10:09:17      "detectMediaTypeBasedOnExtension": true, 
+10:09:17      "enableMediaTypeDetection": true, 
+10:09:17      "id": "781693ee-5c9e-4d55-994b-4b3d4a5c8625", 
+10:09:17      "maxFieldLength": 1048576, 
+10:09:17      "maxParserDepth": 16, 
+10:09:17      "parserStages": [
+10:09:17          {
+10:09:17              "enabled": true, 
+10:09:17              "errorHandling": "mark", 
+10:09:17              "id": "2be8444c-5d53-4e27-984c-8589ba73916d", 
+10:09:17              "ignoredMediaTypes": [], 
+10:09:17              "inheritMediaTypes": true, 
+10:09:17              "maxBytesToKeep": 1048576, 
+10:09:17              "mediaTypes": [], 
+10:09:17              "metadataOnly": false, 
+10:09:17              "outputFieldPrefix": "", 
+10:09:17              "pathPatterns": [], 
+10:09:17              "type": "fallback"
+10:09:17          }
+10:09:17      ]
+10:09:17  }]
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e7936b5b-52ca using query: id:"the-document-id".
+10:09:17  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:09:17  
+10:15:51  src/tests/connectors/parsers/test_indexing_with_async_parser.py RRRRRF
+10:15:51  
+10:15:51   TestIndexingWithAsyncParsing.test_retrieve_content_with_javascript_stage_and_then_send_to_parse[graalVM] 
+10:15:51  [gw0] linux2 -- Python 2.7.18 /usr/local/bin/python
+10:15:51  
+10:15:51  self = <test_indexing_with_async_parser.TestIndexingWithAsyncParsing object at 0x7f6a8aacc390>
+10:15:51  collection_id = 'shared_81c64d3f-0cd2', engine = 'graalvm'
+10:15:51  
+10:15:51  [1m    @pytest.mark.parametrize([0m
+10:15:51  [1m        argnames="engine",[0m
+10:15:51  [1m        argvalues=["nashorn", "graalvm"],[0m
+10:15:51  [1m        ids=["nashorn", "graalVM"])[0m
+10:15:51  [1m    def test_retrieve_content_with_javascript_stage_and_then_send_to_parse(self, collection_id, engine):[0m
+10:15:51  [1m        pipeline_2_def = {[0m
+10:15:51  [1m            "stages": [SOLR_DYNAMIC_FIELD_MAPPING_STAGE, SOLR_PARTIAL_UPDATE_STAGE][0m
+10:15:51  [1m        }[0m
+10:15:51  [1m        with IndexPipelineFixture(self.fusion_proxy_url, self.admin_session, pipeline_2_def) as pipeline_2:[0m
+10:15:51  [1m            parser_def = {[0m
+10:15:51  [1m                "parserStages": [{"type": "fallback"}][0m
+10:15:51  [1m            }[0m
+10:15:51  [1m            with ParserFixture(self.fusion_proxy_url, self.admin_session, parser_def) as parser:[0m
+10:15:51  [1m                with IndexProfileFixture(self.fusion_proxy_url, self.admin_session, str(uuid.uuid4()),[0m
+10:15:51  [1m                                         pipeline_2.id,[0m
+10:15:51  [1m                                         collection_id,[0m
+10:15:51  [1m                                         parser.id) as profile:[0m
+10:15:51  [1m                    script = """[0m
+10:15:51  [1m                        function (doc) {{[0m
+10:15:51  [1m                              logger.info("\\n\\n\\n doc: " + doc)[0m
+10:15:51  [1m                              var docId = doc.getId()[0m
+10:15:51  [1m                              var contentURL = doc.getFirstFieldValue("url")[0m
+10:15:51  [1m                              var contentType = "plain/text"[0m
+10:15:51  [1m    [0m
+10:15:51  [1m                              var URL = Java.type("java.net.URL")[0m
+10:15:51  [1m                              var requestURL = new URL(contentURL)[0m
+10:15:51  [1m                              var InputStream = Java.type("java.io.InputStream")[0m
+10:15:51  [1m                              var is = requestURL.openStream()[0m
+10:15:51  [1m    [0m
+10:15:51  [1m                              var HashMap = Java.type("java.util.HashMap")[0m
+10:15:51  [1m                              var headers = new HashMap()[0m
+10:15:51  [1m                              headers.put("fusion-pc-fieldA", "valueA")[0m
+10:15:51  [1m                              headers.put("resource-name", docId)[0m
+10:15:51  [1m                              headers.put("Content-Type", contentType)[0m
+10:15:51  [1m    [0m
+10:15:51  [1m                              try {{[0m
+10:15:51  [1m                                res = asyncParserClient.parse("{0}", is, headers);[0m
+10:15:51  [1m                                logger.info("response: " + res.getStatusCode().value())[0m
+10:15:51  [1m                              }} finally {{[0m
+10:15:51  [1m                                is.close()[0m
+10:15:51  [1m                              }}[0m
+10:15:51  [1m                              return doc;[0m
+10:15:51  [1m                        }}"""[0m
+10:15:51  [1m    [0m
+10:15:51  [1m                    pipeline_1_def = {[0m
+10:15:51  [1m                        "stages": [[0m
+10:15:51  [1m                            {[0m
+10:15:51  [1m                                "type": "javascript-index",[0m
+10:15:51  [1m                                "scriptEngine": engine,[0m
+10:15:51  [1m                                "script": script.format(profile.id)[0m
+10:15:51  [1m                            }[0m
+10:15:51  [1m                        ][0m
+10:15:51  [1m                    }[0m
+10:15:51  [1m                    with IndexPipelineFixture(self.fusion_proxy_url, self.admin_session, pipeline_1_def) as pipeline_1:[0m
+10:15:51  [1m                        doc_id = "the-document-id"[0m
+10:15:51  [1m                        doc_data = {[0m
+10:15:51  [1m                            "id": doc_id,[0m
+10:15:51  [1m                            "fields": [[0m
+10:15:51  [1m                                {[0m
+10:15:51  [1m                                    "name": "url",[0m
+10:15:51  [1m                                    "value": "https://doc.lucidworks.com/"[0m
+10:15:51  [1m                                }[0m
+10:15:51  [1m                            ][0m
+10:15:51  [1m                        }[0m
+10:15:51  [1m                        url = "{0}/index-pipelines/{1}/collections/{2}/index".format([0m
+10:15:51  [1m                            self.fusion_proxy_url,[0m
+10:15:51  [1m                            pipeline_1.id,[0m
+10:15:51  [1m                            collection_id)[0m
+10:15:51  [1m                        headers = {[0m
+10:15:51  [1m                            "Content-Type": "application/vnd.lucidworks-document"[0m
+10:15:51  [1m                        }[0m
+10:15:51  [1m                        self.index_data(url, json.dumps(doc_data), headers)[0m
+10:15:51  [1m    [0m
+10:15:51  [1m>                       doc = self.get_document(collection_id, doc_id)[0m
+10:15:51  
+10:15:51  [1m[31msrc/tests/connectors/parsers/test_indexing_with_async_parser.py[0m:639: 
+10:15:51  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+10:15:51  [1m[31msrc/tests/connectors/parsers/test_indexing_with_async_parser.py[0m:186: in get_document
+10:15:51  [1m    query="{}:\"{}\"".format(field, resource_name))[0m
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:15:51  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:15:51  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:15:51  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:15:51  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:15:51  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:15:51  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:15:51  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:15:51  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:15:51  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:97: in check_num_docs_in_collection_retry
+10:15:51  [1m    check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+10:15:51  
+10:15:51  fusion_proxy_url = 'https://new3rdparty1.lucidworkstest.com/api'
+10:15:51  admin_session = <requests.sessions.Session object at 0x7f6a8a961110>
+10:15:51  collection_id = 'shared_81c64d3f-0cd2', num_docs = 1
+10:15:51  query = 'id:"the-document-id"', relate = <built-in function eq>, num_loops = 0
+10:15:51  
+10:15:51  [1m    def check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query="*:*", relate=operator.eq, num_loops=10):[0m
+10:15:51  [1m        try:[0m
+10:15:51  [1m            check_num_docs_in_collection(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate)[0m
+10:15:51  [1m        except AssertionError as e:[0m
+10:15:51  [1m            if num_loops > 0:[0m
+10:15:51  [1m                logging.info("Error: {}. Sleeping for 5 seconds before validating document count in {} using query: {}.".format(e.message, collection_id, query))[0m
+10:15:51  [1m                time.sleep(5)[0m
+10:15:51  [1m                # Flush system buffers[0m
+10:15:51  [1m                admin_session.put("{}/system/buffers".format(fusion_proxy_url))[0m
+10:15:51  [1m                hard_commit_solr(fusion_proxy_url, admin_session, collection_id)[0m
+10:15:51  [1m                check_num_docs_in_collection_retry(fusion_proxy_url, admin_session, collection_id, num_docs, query=query, relate=relate, num_loops=num_loops-1)[0m
+10:15:51  [1m            else:[0m
+10:15:51  [1m                resp = search(fusion_proxy_url, admin_session, collection_id, query, 100)[0m
+10:15:51  [1m                logging.info("Documents dump: %s", resp)[0m
+10:15:51  [1m>               raise e[0m
+10:15:51  [1m[31mE               AssertionError: 0 <> 1[0m
+10:15:51  
+10:15:51  [1m[31msrc/utils/solr_utils.py[0m:101: AssertionError
+10:15:51  ---------------------------- Captured stdout setup -----------------------------
+10:15:51  None
+10:15:51  ---------------------------- Captured stderr setup -----------------------------
+10:15:51  2025-12-29 15:09:12,280 INFO Create parameters: app name: None, create app: True 
+10:15:51  2025-12-29 15:09:12,304 INFO Creating new application shared_e905fd18-a96a with rules objects enabled. Be patient as this can be slow!
+10:15:51  2025-12-29 15:09:16,589 INFO Created Collection shared_e905fd18-a96a
+10:15:51  ------------------------------ Captured log setup ------------------------------
+10:15:51  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:15:51  fusion_collections.py       66 INFO     Creating new application shared_e905fd18-a96a with rules objects enabled. Be patient as this can be slow!
+10:15:51  fusion_collections.py       86 INFO     Created Collection shared_e905fd18-a96a
+10:15:51  ----------------------------- Captured stderr call -----------------------------
+10:15:51  2025-12-29 15:09:16,737 INFO Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "2e0defc6-9f67-4749-a128-9a6eea02dfff", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "beddd2b1-cdc0-478f-8532-ab5a6fdc66b6", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  2025-12-29 15:09:17,364 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  2025-12-29 15:09:22,468 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  2025-12-29 15:09:27,567 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  2025-12-29 15:09:32,669 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  2025-12-29 15:09:37,770 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  2025-12-29 15:09:42,869 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  2025-12-29 15:09:47,984 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  2025-12-29 15:09:53,086 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  2025-12-29 15:09:58,188 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  2025-12-29 15:10:03,294 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  2025-12-29 15:10:08,422 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  ------------------------------ Captured log call -------------------------------
+10:15:51  parsers.py                  78 INFO     Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "2e0defc6-9f67-4749-a128-9a6eea02dfff", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "beddd2b1-cdc0-478f-8532-ab5a6fdc66b6", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_e905fd18-a96a using query: id:"the-document-id".
+10:15:51  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  --------------------------- Captured stderr teardown ---------------------------
+10:15:51  2025-12-29 15:10:13,545 INFO Deleted Collection shared_e905fd18-a96a
+10:15:51  ---------------------------- Captured log teardown -----------------------------
+10:15:51  fusion_collections.py      177 INFO     Deleted Collection shared_e905fd18-a96a
+10:15:51  ---------------------------- Captured stdout setup -----------------------------
+10:15:51  None
+10:15:51  ---------------------------- Captured stderr setup -----------------------------
+10:15:51  2025-12-29 15:10:18,652 INFO ---- Proxy is setup ----
+10:15:51  2025-12-29 15:10:18,832 INFO Create parameters: app name: None, create app: True 
+10:15:51  2025-12-29 15:10:18,860 INFO Creating new application shared_b6c50759-3832 with rules objects enabled. Be patient as this can be slow!
+10:15:51  2025-12-29 15:10:23,192 INFO Created Collection shared_b6c50759-3832
+10:15:51  ------------------------------ Captured log setup ------------------------------
+10:15:51  fusion_urls.py             125 INFO     ---- Proxy is setup ----
+10:15:51  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:15:51  fusion_collections.py       66 INFO     Creating new application shared_b6c50759-3832 with rules objects enabled. Be patient as this can be slow!
+10:15:51  fusion_collections.py       86 INFO     Created Collection shared_b6c50759-3832
+10:15:51  ----------------------------- Captured stderr call -----------------------------
+10:15:51  2025-12-29 15:10:23,394 INFO Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "6f920514-f03c-4096-89cc-9a40e02e1eaa", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "9d46ee05-2657-49e1-bc79-ad61a54052b2", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  2025-12-29 15:10:24,043 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:10:29,216 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:10:34,321 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:10:39,421 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:10:44,528 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:10:49,676 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:10:54,782 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:10:59,888 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:11:04,995 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:11:10,097 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:11:15,271 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  ------------------------------ Captured log call -------------------------------
+10:15:51  parsers.py                  78 INFO     Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "6f920514-f03c-4096-89cc-9a40e02e1eaa", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "9d46ee05-2657-49e1-bc79-ad61a54052b2", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_b6c50759-3832 using query: id:"the-document-id".
+10:15:51  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  --------------------------- Captured stderr teardown ---------------------------
+10:15:51  2025-12-29 15:11:20,232 INFO Deleted Collection shared_b6c50759-3832
+10:15:51  ---------------------------- Captured log teardown -----------------------------
+10:15:51  fusion_collections.py      177 INFO     Deleted Collection shared_b6c50759-3832
+10:15:51  ---------------------------- Captured stdout setup -----------------------------
+10:15:51  None
+10:15:51  ---------------------------- Captured stderr setup -----------------------------
+10:15:51  2025-12-29 15:11:25,333 INFO ---- Proxy is setup ----
+10:15:51  2025-12-29 15:11:25,473 INFO Create parameters: app name: None, create app: True 
+10:15:51  2025-12-29 15:11:25,498 INFO Creating new application shared_cca30ac5-3d3c with rules objects enabled. Be patient as this can be slow!
+10:15:51  2025-12-29 15:11:29,860 INFO Created Collection shared_cca30ac5-3d3c
+10:15:51  ------------------------------ Captured log setup ------------------------------
+10:15:51  fusion_urls.py             125 INFO     ---- Proxy is setup ----
+10:15:51  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:15:51  fusion_collections.py       66 INFO     Creating new application shared_cca30ac5-3d3c with rules objects enabled. Be patient as this can be slow!
+10:15:51  fusion_collections.py       86 INFO     Created Collection shared_cca30ac5-3d3c
+10:15:51  ----------------------------- Captured stderr call -----------------------------
+10:15:51  2025-12-29 15:11:29,986 INFO Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "571cd7b4-4bf0-4959-9cdf-91a6025effdd", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "234c5091-40df-456f-8f7e-9d27b0e32368", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  2025-12-29 15:11:30,601 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  2025-12-29 15:11:35,713 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  2025-12-29 15:11:40,805 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  2025-12-29 15:11:45,906 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  2025-12-29 15:11:51,001 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  2025-12-29 15:11:56,097 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  2025-12-29 15:12:01,195 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  2025-12-29 15:12:06,293 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  2025-12-29 15:12:11,400 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  2025-12-29 15:12:16,563 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  2025-12-29 15:12:21,680 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  ------------------------------ Captured log call -------------------------------
+10:15:51  parsers.py                  78 INFO     Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "571cd7b4-4bf0-4959-9cdf-91a6025effdd", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "234c5091-40df-456f-8f7e-9d27b0e32368", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_cca30ac5-3d3c using query: id:"the-document-id".
+10:15:51  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  --------------------------- Captured stderr teardown ---------------------------
+10:15:51  2025-12-29 15:12:26,631 INFO Deleted Collection shared_cca30ac5-3d3c
+10:15:51  ---------------------------- Captured log teardown -----------------------------
+10:15:51  fusion_collections.py      177 INFO     Deleted Collection shared_cca30ac5-3d3c
+10:15:51  ---------------------------- Captured stdout setup -----------------------------
+10:15:51  None
+10:15:51  ---------------------------- Captured stderr setup -----------------------------
+10:15:51  2025-12-29 15:12:31,743 INFO ---- Proxy is setup ----
+10:15:51  2025-12-29 15:12:31,900 INFO Create parameters: app name: None, create app: True 
+10:15:51  2025-12-29 15:12:31,928 INFO Creating new application shared_eec9bee0-d832 with rules objects enabled. Be patient as this can be slow!
+10:15:51  2025-12-29 15:12:36,192 INFO Created Collection shared_eec9bee0-d832
+10:15:51  ------------------------------ Captured log setup ------------------------------
+10:15:51  fusion_urls.py             125 INFO     ---- Proxy is setup ----
+10:15:51  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:15:51  fusion_collections.py       66 INFO     Creating new application shared_eec9bee0-d832 with rules objects enabled. Be patient as this can be slow!
+10:15:51  fusion_collections.py       86 INFO     Created Collection shared_eec9bee0-d832
+10:15:51  ----------------------------- Captured stderr call -----------------------------
+10:15:51  2025-12-29 15:12:36,318 INFO Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "62c9d305-532f-4a69-8743-40c755b05c60", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "4949b8b5-3fb2-4681-9820-03700652c455", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  2025-12-29 15:12:36,949 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:12:42,056 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:12:47,159 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:12:52,265 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:12:57,366 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:13:02,468 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:13:07,567 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:13:12,677 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:13:17,780 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:13:22,887 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:13:28,010 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  ------------------------------ Captured log call -------------------------------
+10:15:51  parsers.py                  78 INFO     Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "62c9d305-532f-4a69-8743-40c755b05c60", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "4949b8b5-3fb2-4681-9820-03700652c455", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_eec9bee0-d832 using query: id:"the-document-id".
+10:15:51  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  --------------------------- Captured stderr teardown ---------------------------
+10:15:51  2025-12-29 15:13:33,100 INFO Deleted Collection shared_eec9bee0-d832
+10:15:51  ---------------------------- Captured log teardown -----------------------------
+10:15:51  fusion_collections.py      177 INFO     Deleted Collection shared_eec9bee0-d832
+10:15:51  ---------------------------- Captured stdout setup -----------------------------
+10:15:51  None
+10:15:51  ---------------------------- Captured stderr setup -----------------------------
+10:15:51  2025-12-29 15:13:38,187 INFO ---- Proxy is setup ----
+10:15:51  2025-12-29 15:13:38,340 INFO Create parameters: app name: None, create app: True 
+10:15:51  2025-12-29 15:13:38,368 INFO Creating new application shared_5367ba0d-da75 with rules objects enabled. Be patient as this can be slow!
+10:15:51  2025-12-29 15:13:42,606 INFO Created Collection shared_5367ba0d-da75
+10:15:51  ------------------------------ Captured log setup ------------------------------
+10:15:51  fusion_urls.py             125 INFO     ---- Proxy is setup ----
+10:15:51  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:15:51  fusion_collections.py       66 INFO     Creating new application shared_5367ba0d-da75 with rules objects enabled. Be patient as this can be slow!
+10:15:51  fusion_collections.py       86 INFO     Created Collection shared_5367ba0d-da75
+10:15:51  ----------------------------- Captured stderr call -----------------------------
+10:15:51  2025-12-29 15:13:42,732 INFO Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "cde6564b-920b-4fa9-9f0e-7409977e3d09", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "93a192fe-6722-42dd-9fdb-82b6f057c36b", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  2025-12-29 15:13:43,358 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:13:48,463 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:13:53,567 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:13:58,672 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:14:03,772 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:14:08,875 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:14:14,057 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:14:19,169 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:14:24,274 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:14:29,379 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:14:34,505 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  ------------------------------ Captured log call -------------------------------
+10:15:51  parsers.py                  78 INFO     Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "cde6564b-920b-4fa9-9f0e-7409977e3d09", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "93a192fe-6722-42dd-9fdb-82b6f057c36b", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_5367ba0d-da75 using query: id:"the-document-id".
+10:15:51  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  --------------------------- Captured stderr teardown ---------------------------
+10:15:51  2025-12-29 15:14:39,220 INFO Deleted Collection shared_5367ba0d-da75
+10:15:51  ---------------------------- Captured log teardown -----------------------------
+10:15:51  fusion_collections.py      177 INFO     Deleted Collection shared_5367ba0d-da75
+10:15:51  ---------------------------- Captured stdout setup -----------------------------
+10:15:51  None
+10:15:51  ---------------------------- Captured stderr setup -----------------------------
+10:15:51  2025-12-29 15:14:44,311 INFO ---- Proxy is setup ----
+10:15:51  2025-12-29 15:14:44,454 INFO Create parameters: app name: None, create app: True 
+10:15:51  2025-12-29 15:14:44,478 INFO Creating new application shared_81c64d3f-0cd2 with rules objects enabled. Be patient as this can be slow!
+10:15:51  2025-12-29 15:14:48,858 INFO Created Collection shared_81c64d3f-0cd2
+10:15:51  ------------------------------ Captured log setup ------------------------------
+10:15:51  fusion_urls.py             125 INFO     ---- Proxy is setup ----
+10:15:51  fusion_collections.py       41 INFO     Create parameters: app name: None, create app: True 
+10:15:51  fusion_collections.py       66 INFO     Creating new application shared_81c64d3f-0cd2 with rules objects enabled. Be patient as this can be slow!
+10:15:51  fusion_collections.py       86 INFO     Created Collection shared_81c64d3f-0cd2
+10:15:51  ----------------------------- Captured stderr call -----------------------------
+10:15:51  2025-12-29 15:14:48,979 INFO Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "0e7c62a8-bfdf-45ea-97f4-cad6a2b9ec2e", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "8e88c8be-7127-48cc-97b9-e7be43c697f4", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  2025-12-29 15:14:49,512 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:14:54,615 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:14:59,720 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:15:04,818 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:15:09,920 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:15:15,089 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:15:20,192 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:15:25,296 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:15:30,391 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:15:35,489 INFO Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  2025-12-29 15:15:40,607 INFO Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  ------------------------------ Captured log call -------------------------------
+10:15:51  parsers.py                  78 INFO     Parser Configuration [{
+10:15:51      "detectMediaTypeBasedOnExtension": true, 
+10:15:51      "enableMediaTypeDetection": true, 
+10:15:51      "id": "0e7c62a8-bfdf-45ea-97f4-cad6a2b9ec2e", 
+10:15:51      "maxFieldLength": 1048576, 
+10:15:51      "maxParserDepth": 16, 
+10:15:51      "parserStages": [
+10:15:51          {
+10:15:51              "enabled": true, 
+10:15:51              "errorHandling": "mark", 
+10:15:51              "id": "8e88c8be-7127-48cc-97b9-e7be43c697f4", 
+10:15:51              "ignoredMediaTypes": [], 
+10:15:51              "inheritMediaTypes": true, 
+10:15:51              "maxBytesToKeep": 1048576, 
+10:15:51              "mediaTypes": [], 
+10:15:51              "metadataOnly": false, 
+10:15:51              "outputFieldPrefix": "", 
+10:15:51              "pathPatterns": [], 
+10:15:51              "type": "fallback"
+10:15:51          }
+10:15:51      ]
+10:15:51  }]
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  solr_utils.py               92 INFO     Error: 0 <> 1. Sleeping for 5 seconds before validating document count in shared_81c64d3f-0cd2 using query: id:"the-document-id".
+10:15:51  solr_utils.py              100 INFO     Documents dump: {u'responseHeader': {u'status': 0, u'QTime': 0, u'params': {u'q': u'id:"the-document-id"', u'rows': u'100', u'wt': u'json'}, u'zkConnected': True}, u'response': {u'numFoundExact': True, u'start': 0, u'numFound': 0, u'docs': []}}
+10:15:51  
+10:15:51   generated xml file: /home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test/tests/pytest/results/results.xml 
+10:15:51   generated html file: /home/jenkins/jenkins-slave/workspace/Distributed Fusion/integration_tests/one_off_test/tests/pytest/results/report.html 
+10:15:51  ============================ Leak Report ============================
+10:15:51  ============================ Leak report calculation skipped ============================
+10:15:51  [33m=============================== warnings summary ===============================[0m
+10:15:51  <undetermined location>
+10:15:51    pytest-catchlog plugin has been merged into the core, please remove it from your requirements.
+10:15:51    Module already imported so cannot be rewritten: src.fixtures.data_generation
+10:15:51    Module already imported so cannot be rewritten: src.fixtures.apps
+10:15:51  
+10:15:51  ::
+10:15:51    Benchmarks are automatically disabled because xdist plugin is active.Benchmarks cannot be performed reliably in a parallelized environment.
+10:15:51  
+10:15:51  <undetermined location>
+10:15:51    pytest-catchlog plugin has been merged into the core, please remove it from your requirements.
+10:15:51    Module already imported so cannot be rewritten: src.fixtures.data_generation
+10:15:51    Module already imported so cannot be rewritten: src.fixtures.apps
+10:15:51    pytest-catchlog plugin has been merged into the core, please remove it from your requirements.
+10:15:51    Module already imported so cannot be rewritten: src.fixtures.data_generation
+10:15:51    Module already imported so cannot be rewritten: src.fixtures.apps
+10:15:51    pytest-catchlog plugin has been merged into the core, please remove it from your requirements.
+10:15:51    Module already imported so cannot be rewritten: src.fixtures.data_generation
+10:15:51    Module already imported so cannot be rewritten: src.fixtures.apps
+10:15:51    pytest-catchlog plugin has been merged into the core, please remove it from your requirements.
+10:15:51    Module already imported so cannot be rewritten: src.fixtures.data_generation
+10:15:51    Module already imported so cannot be rewritten: src.fixtures.apps
+10:15:51  
+10:15:51  -- Docs: http://doc.pytest.org/en/latest/warnings.html
+10:15:51  [1m[31m========= 2 failed, 9 passed, 16 warnings, 10 rerun in 969.38 seconds ==========[0m
+[Pipeline] }
+10:15:51  $ docker stop --time=1 f1fcbd7bee7f439f05fe2b5151141b46987fb60251deeb1e88c9844015c62cde
+10:15:52  $ docker rm -f f1fcbd7bee7f439f05fe2b5151141b46987fb60251deeb1e88c9844015c62cde
+[Pipeline] // withDockerContainer
+[Pipeline] }
+[Pipeline] // withDockerRegistry
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // script
+Post stage
+[Pipeline] junit
+10:15:53  Recording test results
+10:15:53  [Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] cleanWs
+10:15:53  [WS-CLEANUP] Deleting project workspace...
+10:15:53  [WS-CLEANUP] Deferred wipeout is used...
+10:15:53  [WS-CLEANUP] done
+[Pipeline] slackSend
+10:15:53  Slack Send Pipeline step running, values are - baseUrl: <empty>, teamDomain: lucidworks, channel: #fusion-tests, color: #ff0000, botUser: false, tokenCredentialId: new-secret-slack-token, notifyCommitters: false, iconEmoji: <empty>, username: <empty>, timestamp: <empty>
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Triggering a new build of fusion-5 » devops » qe-notifier #23292
+Finished: FAILURE
