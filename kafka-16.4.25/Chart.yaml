@@ -5,7 +5,7 @@ appVersion: 3.1.0
 dependencies:
 - name: fusion-common-utils
   repository: https://charts.lucidworks.com/
-  version: 1.6.41
+  version: 1.6.48
 description: Apache Kafka is a distributed streaming platform designed to build real-time
   pipelines and can be used as a message broker or as a replacement for a log aggregation
   solution for big data applications.

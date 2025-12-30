@@ -1,4 +1,36 @@
 {{/*
+Fusion Utility Image Configuration
+SINGLE SOURCE OF TRUTH - Update image version here
+*/}}
+{{- define "fusion.utilityImageConfig.repository" -}}lucidworks{{- end -}}
+{{- define "fusion.utilityImageConfig.name" -}}fusion-utility{{- end -}}
+{{- define "fusion.utilityImageConfig.tag" -}}v0.0.1{{- end -}}
+{{- define "fusion.utilityImageConfig.pullPolicy" -}}Always{{- end -}}
+
+{{/*
+Get fusion utility image using the config constants above
+*/}}
+{{- define "fusion.utilityImage" -}}
+{{- printf "%s/%s:%s" (include "fusion.utilityImageConfig.repository" .) (include "fusion.utilityImageConfig.name" .) (include "fusion.utilityImageConfig.tag" .) -}}
+{{- end -}}
+
+{{- define "fusion.utilityImageRepository" -}}
+{{- include "fusion.utilityImageConfig.repository" . -}}
+{{- end -}}
+
+{{- define "fusion.utilityImageName" -}}
+{{- include "fusion.utilityImageConfig.name" . -}}
+{{- end -}}
+
+{{- define "fusion.utilityImageTag" -}}
+{{- include "fusion.utilityImageConfig.tag" . -}}
+{{- end -}}
+
+{{- define "fusion.utilityImagePullPolicy" -}}
+{{- include "fusion.utilityImageConfig.pullPolicy" . -}}
+{{- end -}}
+
+{{/*
 Return the target Kubernetes version
 */}}
 {{- define "common.capabilities.kubeVersion" -}}
@@ -300,8 +332,8 @@ Return the appropriate apiVersion for HorizontalPodAutoscaler.
 {{- end -}}
 
 - name: "setup-keystore-and-properties"
-  image: "{{ .keytoolUtils.image.repository }}/{{ .keytoolUtils.image.name }}:{{ .keytoolUtils.image.tag }}"
-  imagePullPolicy: "{{ .keytoolUtils.image.imagePullPolicy }}"
+  image: {{ include "fusion.utilityImage" . }}
+  imagePullPolicy: {{ include "fusion.utilityImagePullPolicy" . }}
   securityContext:
     readOnlyRootFilesystem: true
     runAsNonRoot: true
@@ -727,79 +759,8 @@ Return the appropriate apiVersion for HorizontalPodAutoscaler.
 {{- end }}
 {{- end -}}
 
-{{/*
-Define the admin url for pulsar broker
-*/}}
-{{- define "fusion.pulsarAdminUrl" -}}
-{{- $tlsEnabled := ( eq (include "fusion.tls.enabled" $ ) "true" ) -}}
-{{- if .Values.global -}}
-{{- if .Values.global.pulsarAdminUrl -}}
-{{- printf "%s" .Values.global.pulsarAdminUrl -}}
-{{- end -}}
-{{- end -}}
-{{- if .Values.pulsarAdminUrl -}}
-{{- printf "%s" .Values.pulsarAdminUrl -}}
-{{- else -}}
-{{- if $tlsEnabled }}
-{{- printf "%s://%s-pulsar-broker:%s" "https" .Release.Name "8443" -}}
-{{- else }}
-{{- printf "%s://%s-pulsar-broker:%s" "http" .Release.Name "8080" -}}
-{{- end }}
-{{- end -}}
-{{- end -}}
 
-{{- define "fusion.initContainers.checkPulsar-v3" -}}
-{{- $tlsEnabled := include "fusion.tls.enabled" $ -}}
-- name: check-pulsar
-  image: {{ .Values.image.repository }}/check-fusion-dependency:{{ .Values.zkCheckFusionDependencyVersion | default "1.6.1" }}
-  imagePullPolicy: IfNotPresent
-  securityContext:
-    readOnlyRootFilesystem: true
-    runAsNonRoot: true
-    allowPrivilegeEscalation: false
-    privileged: false
-    runAsUser: {{ .Values.securityContext.runAsUser }}
-    capabilities:
-      drop:
-        - ALL
-  resources:
-    requests:
-      cpu: 200m
-      memory: 32Mi
-    limits:
-      cpu: 200m
-      memory: 32Mi
-  args:
-    - pulsar
-  env:
-    - name: PULSAR_ENDPOINT
-      value: {{ include "fusion.pulsarAdminUrl" . | quote }}
-    - name: CHECK_INTERVAL
-      value: {{ .Values.pulsarInitCheckInterval | default "5s" }}
-    - name: CHECK_TIMEOUT
-      value: {{ .Values.pulsarInitCheckTimeout | default "2s" }}
-    - name: TIMEOUT
-      value: {{ .Values.pulsarInitTimeout | default "2m" }}
-{{- if $tlsEnabled }}
-    - name: ADDITIONAL_CA_CERTIFICATE
-      value: "/tls/ca.crt"
-  volumeMounts:
-    - name: keystore-volume
-      mountPath: /tls
-{{- end }}
-{{- end -}}
 
-{{- define "fusion.loggingDisablePulsar" -}}
-{{- $pulsarDisabled := false -}}
-{{- if .Values.global -}}
-{{- if .Values.global.logging -}}
-{{- if .Values.global.logging.disablePulsar -}}
-{{ $pulsarDisabled = true -}}
-{{- end -}}
-{{- end -}}
-{{- end -}}
-{{- $pulsarDisabled -}}
-{{- end -}}
 
 {{- define "fusion.loggingJSONOutput" -}}
 {{- $jsonOutput := false -}}
@@ -811,6 +772,30 @@ Define the admin url for pulsar broker
 {{- end -}}
 {{- end -}}
 {{- $jsonOutput -}}
+{{- end -}}
+
+{{- define "fusion.featureFlagsEnabled" -}}
+{{- $featureFlagsEnabled := false -}}
+{{- if .Values.global -}}
+{{- if .Values.global.featureFlagsEnabled -}}
+{{ $featureFlagsEnabled = true -}}
+{{- end -}}
+{{- end -}}
+{{- $featureFlagsEnabled -}}
+{{- end -}}
+
+{{/*
+Define the feature flags host
+*/}}
+{{- define "fusion.featureFlags.host" -}}
+{{- .Values.featureFlags.host | default "localhost" -}}
+{{- end -}}
+
+{{/*
+Define the feature flags port
+*/}}
+{{- define "fusion.featureFlags.port" -}}
+{{- .Values.featureFlags.port | default "8080" -}}
 {{- end -}}
 
 {{- define "fusion.logstashHost" -}}
@@ -972,3 +957,52 @@ Take the value of feature Fusion flags
   {{ $default }}
 {{- end }}
 {{- end }}
+
+{{/*
+Get Fusion version from fusion-resources ConfigMap
+Usage: {{ include "fusion-common-utils.fusionVersion" . }}
+*/}}
+{{- define "fusion-common-utils.fusionVersion" -}}
+{{- if .Values.global.fusionVersion -}}
+  {{- .Values.global.fusionVersion -}}
+{{- else -}}
+  {{- $namespace := .Values.global.fusionResourcesNamespace | default .Release.Namespace -}}
+  {{- $cm := lookup "v1" "ConfigMap" $namespace "fusion-resources" -}}
+  {{- if $cm -}}
+    {{- index $cm.data "fusion_version" -}}
+  {{- else -}}
+    {{- if eq (.Values.global.environment | default "production") "production" -}}
+      {{- fail (printf "ERROR: fusion-resources ConfigMap not found in namespace '%s'. Deploy fusion-resources chart first." $namespace) -}}
+    {{- else -}}
+      {{- .Values.global.devVersion | default "latest" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
+Build image with tag defaulting to fusion version
+Usage: {{ include "fusion-common-utils.image" (dict "tag" .Values.image.tag "context" .) }}
+*/}}
+{{- define "fusion-common-utils.image" -}}
+{{- .tag | default (include "fusion-common-utils.fusionVersion" .context) -}}
+{{- end -}}
+
+{{/*
+Common labels
+Usage: {{ include "fusion-common-utils.labels" . }}
+*/}}
+{{- define "fusion-common-utils.labels" -}}
+fusion.lucidworks.com/version: {{ include "fusion-common-utils.fusionVersion" . | quote }}
+app.kubernetes.io/version: {{ include "fusion-common-utils.fusionVersion" . | quote }}
+app.kubernetes.io/managed-by: {{ .Release.Service }}
+{{- end -}}
+
+{{/*
+Common annotations
+Usage: {{ include "fusion-common-utils.annotations" . }}
+*/}}
+{{- define "fusion-common-utils.annotations" -}}
+fusion.lucidworks.com/version: {{ include "fusion-common-utils.fusionVersion" . | quote }}
+fusion.lucidworks.com/release: {{ .Release.Name | quote }}
+{{- end -}}

@@ -20,13 +20,13 @@ data:
   {{- $jksTruststore := .Values.auth.tls.jksTruststore -}}
   {{- $jksKeystoreSAN := .Values.auth.tls.jksKeystoreSAN -}}
   {{- $tlsEnabled := include "fusion.tls.enabled" $ -}}
-  {{/* Add these new path variables */}}
+  {{/* Path variables for custom Kafka image */}}
   {{- $kafkaHome := .Values.kafkaPaths.home | default "/opt/kafka" -}}
-  {{- $kafkaConfig := .Values.kafkaPaths.config | default "/etc/kafka/docker" -}}
+  {{- $kafkaConfig := .Values.kafkaPaths.config | default "/opt/kafka/config" -}}
   {{- $kafkaData := .Values.persistence.mountPath | default "/var/lib/kafka/data" -}}
-  {{- $kafkaLogs := .Values.logPersistence.mountPath | default "/usr/logs" -}}
-  {{- $kafkaScripts := .Values.kafkaPaths.scripts | default "/etc/kafka/docker" -}}
-  {{- $kafkaRunCommand := .Values.kafkaRunCommand | default "/etc/kafka/docker/run" -}}
+  {{- $kafkaLogs := .Values.logPersistence.mountPath | default "/var/log/kafka" -}}
+  {{- $kafkaScripts := .Values.kafkaPaths.scripts | default "/opt/kafka" -}}
+  {{- $kafkaRunCommand := .Values.kafkaRunCommand | default "/opt/kafka/bin/kafka-server-start.sh" -}}
   {{- if .Values.externalAccess.autoDiscovery.enabled }}
   auto-discovery.sh: |-
     #!/bin/bash
@@ -83,21 +83,10 @@ data:
   setup.sh: |-
     #!/bin/bash
     set -e
-    
-    echo "===> Starting Kafka in ZooKeeper mode..."
-    
-    # Clean up lost+found directory if it exists (created by filesystem)
-    if [ -d "{{ .Values.persistence.mountPath }}/lost+found" ]; then
-      echo "===> Removing lost+found directory from data path..."
-      rm -rf {{ .Values.persistence.mountPath }}/lost+found
-    fi
-    
-    # Set the LOG_DIR to a writable location
-    export LOG_DIR="/usr/logs"
-    export KAFKA_LOG4J_OPTS="-Dlog4j.configuration=file:/opt/bitnami/kafka/config/log4j.properties"
-    
-    # Override GC log location to writable directory
-    export KAFKA_GC_LOG_OPTS="-Xlog:gc*:file=/usr/logs/kafkaServer-gc.log:time,tags:filecount=10,filesize=100M"
+
+    # Export Kafka paths
+    export KAFKA_HOME={{ $kafkaHome }}
+    export LOG_DIR={{ $kafkaLogs }}
     
     # Set broker ID based on pod ordinal
     ID="${MY_POD_NAME#"{{ $fullname }}-"}"
@@ -120,10 +109,23 @@ data:
     {{- end }}
     export EXTERNAL_ACCESS_PORT={{ .Values.externalAccess.service.ports.external }}
     {{- else if eq .Values.externalAccess.service.type "NodePort" }}
-    # ... NodePort configuration ...
+    {{- if and .Values.externalAccess.service.usePodIPs .Values.externalAccess.autoDiscovery.enabled }}
+    export EXTERNAL_ACCESS_HOST="${MY_POD_IP}"
+    {{- else if or .Values.externalAccess.service.useHostIPs .Values.externalAccess.autoDiscovery.enabled }}
+    export EXTERNAL_ACCESS_HOST="${HOST_IP}"
+    {{- else if .Values.externalAccess.service.domain }}
+    export EXTERNAL_ACCESS_HOST={{ .Values.externalAccess.service.domain }}
+    {{- else }}
+    export EXTERNAL_ACCESS_HOST=$(curl -s https://ipinfo.io/ip)
+    {{- end }}
+    {{- if .Values.externalAccess.autoDiscovery.enabled }}
+    export EXTERNAL_ACCESS_PORT="$(<${SHARED_FILE})"
+    {{- else }}
+    export EXTERNAL_ACCESS_PORT=$(echo '{{ .Values.externalAccess.service.nodePorts }}' | tr -d '[]' | cut -d ' ' -f "$(($ID + 1))")
+    {{- end }}
     {{- end }}
     
-    # Configure advertised listeners
+    # Configure advertised listeners with external access
     {{- if .Values.advertisedListeners }}
     export KAFKA_ADVERTISED_LISTENERS="{{ join "," .Values.advertisedListeners }}"
     {{- else }}
@@ -131,59 +133,69 @@ data:
     {{- end }}
     {{- else }}
     # No external access - internal listeners only
-    # Fix: Use correct ports for each listener
     export KAFKA_ADVERTISED_LISTENERS="INTERNAL://${MY_POD_NAME}.{{ $fullname }}-headless.{{ $releaseNamespace }}.svc.{{ $clusterDomain }}:{{ $interBrokerPort }},CLIENT://${MY_POD_NAME}.{{ $fullname }}-headless.{{ $releaseNamespace }}.svc.{{ $clusterDomain }}:{{ $clientPort }}"
     {{- end }}
-    
+
     # Create properties file for ZooKeeper mode
+    # IMPORTANT: No indentation inside heredoc - Kafka cannot parse properties with leading spaces
     cat > /tmp/server.properties <<EOF
-    # Kafka Server Properties - ZooKeeper Mode
-    broker.id=${KAFKA_BROKER_ID}
-    
-    # ZooKeeper connection
-    zookeeper.connect=${KAFKA_CFG_ZOOKEEPER_CONNECT}
-    zookeeper.connection.timeout.ms=${KAFKA_CFG_ZOOKEEPER_CONNECTION_TIMEOUT_MS:-6000}
-    
-    # Listeners
-    listeners=${KAFKA_CFG_LISTENERS:-INTERNAL://:9093,CLIENT://:9092}
-    advertised.listeners=${KAFKA_ADVERTISED_LISTENERS}
-    listener.security.protocol.map=${KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP:-INTERNAL:PLAINTEXT,CLIENT:PLAINTEXT}
-    inter.broker.listener.name=${KAFKA_INTER_BROKER_LISTENER_NAME:-INTERNAL}
-    
-    # Log configuration - use writable directory
-    log.dirs={{ .Values.persistence.mountPath }}
-    log.retention.hours=${KAFKA_CFG_LOG_RETENTION_HOURS:-168}
-    log.segment.bytes=${KAFKA_CFG_LOG_SEGMENT_BYTES:-1073741824}
-    log.retention.check.interval.ms=${KAFKA_CFG_LOG_RETENTION_CHECK_INTERVALS_MS:-300000}
-    
-    # Replication
-    default.replication.factor=${KAFKA_CFG_DEFAULT_REPLICATION_FACTOR:-1}
-    offsets.topic.replication.factor=${KAFKA_CFG_OFFSETS_TOPIC_REPLICATION_FACTOR:-1}
-    transaction.state.log.replication.factor=${KAFKA_CFG_TRANSACTION_STATE_LOG_REPLICATION_FACTOR:-1}
-    transaction.state.log.min.isr=${KAFKA_CFG_TRANSACTION_STATE_LOG_MIN_ISR:-1}
-    
-    # Other settings
-    num.network.threads=${KAFKA_CFG_NUM_NETWORK_THREADS:-3}
-    num.io.threads=${KAFKA_CFG_NUM_IO_THREADS:-8}
-    socket.send.buffer.bytes=${KAFKA_CFG_SOCKET_SEND_BUFFER_BYTES:-102400}
-    socket.receive.buffer.bytes=${KAFKA_CFG_SOCKET_RECEIVE_BUFFER_BYTES:-102400}
-    socket.request.max.bytes=${KAFKA_CFG_SOCKET_REQUEST_MAX_BYTES:-104857600}
-    
-    num.partitions=${KAFKA_CFG_NUM_PARTITIONS:-1}
-    num.recovery.threads.per.data.dir=${KAFKA_CFG_NUM_RECOVERY_THREADS_PER_DATA_DIR:-1}
-    
-    auto.create.topics.enable=${KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE:-false}
-    delete.topic.enable=${KAFKA_CFG_DELETE_TOPIC_ENABLE:-true}
-    
-    group.initial.rebalance.delay.ms=0
-    EOF
-    
+# Kafka Server Properties - ZooKeeper Mode
+# Auto-generated by Helm chart
+
+broker.id=${KAFKA_BROKER_ID}
+
+# ZooKeeper connection
+zookeeper.connect=${KAFKA_CFG_ZOOKEEPER_CONNECT}
+zookeeper.connection.timeout.ms=${KAFKA_CFG_ZOOKEEPER_CONNECTION_TIMEOUT_MS:-6000}
+
+# Listeners
+listeners=${KAFKA_CFG_LISTENERS:-INTERNAL://:{{ $interBrokerPort }},CLIENT://:{{ $clientPort }}}
+advertised.listeners=${KAFKA_ADVERTISED_LISTENERS}
+listener.security.protocol.map=${KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP:-INTERNAL:PLAINTEXT,CLIENT:PLAINTEXT}
+inter.broker.listener.name=${KAFKA_INTER_BROKER_LISTENER_NAME:-INTERNAL}
+
+# Log configuration
+log.dirs={{ .Values.persistence.mountPath }}
+log.retention.hours=${KAFKA_CFG_LOG_RETENTION_HOURS:-168}
+log.segment.bytes=${KAFKA_CFG_LOG_SEGMENT_BYTES:-1073741824}
+log.retention.check.interval.ms=${KAFKA_CFG_LOG_RETENTION_CHECK_INTERVALS_MS:-300000}
+
+# Replication
+default.replication.factor=${KAFKA_CFG_DEFAULT_REPLICATION_FACTOR:-1}
+offsets.topic.replication.factor=${KAFKA_CFG_OFFSETS_TOPIC_REPLICATION_FACTOR:-1}
+transaction.state.log.replication.factor=${KAFKA_CFG_TRANSACTION_STATE_LOG_REPLICATION_FACTOR:-1}
+transaction.state.log.min.isr=${KAFKA_CFG_TRANSACTION_STATE_LOG_MIN_ISR:-1}
+
+# Network settings
+num.network.threads=${KAFKA_CFG_NUM_NETWORK_THREADS:-3}
+num.io.threads=${KAFKA_CFG_NUM_IO_THREADS:-8}
+socket.send.buffer.bytes=${KAFKA_CFG_SOCKET_SEND_BUFFER_BYTES:-102400}
+socket.receive.buffer.bytes=${KAFKA_CFG_SOCKET_RECEIVE_BUFFER_BYTES:-102400}
+socket.request.max.bytes=${KAFKA_CFG_SOCKET_REQUEST_MAX_BYTES:-104857600}
+
+# Partitions and recovery
+num.partitions=${KAFKA_CFG_NUM_PARTITIONS:-1}
+num.recovery.threads.per.data.dir=${KAFKA_CFG_NUM_RECOVERY_THREADS_PER_DATA_DIR:-1}
+
+# Topic settings
+auto.create.topics.enable=${KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE:-false}
+delete.topic.enable=${KAFKA_CFG_DELETE_TOPIC_ENABLE:-true}
+
+# Consumer group settings
+group.initial.rebalance.delay.ms=0
+EOF
+
     echo "===> Starting Kafka Server in ZooKeeper mode..."
     echo "===> Config file: /tmp/server.properties"
     echo "===> Log directory: $LOG_DIR"
     echo "===> Data directory: {{ .Values.persistence.mountPath }}"
     
-    # Start Kafka directly with proper log configuration
+    # Debug: show generated config
+    echo "===> Generated server.properties:"
+    cat /tmp/server.properties
+    echo "===> End of server.properties"
+    
+    # Start Kafka directly
     exec {{ $kafkaHome }}/bin/kafka-server-start.sh /tmp/server.properties
   run.sh: |-
     #!/bin/bash
